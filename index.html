@@ -1,0 +1,1514 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCalc Hub | منصة الحاسبات الذكية</title>
+  <meta name="description" content="منصة SmartCalc Hub تضم أفضل الحاسبات الإلكترونية والمالية والصحية مع عروض AliExpress الحصرية.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+
+  <style>
+    :root {
+      --bg-body: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-dark: #090d16;
+      --bg-dark-card: #111827;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent-cyan: #06b6d4;
+      --pi-purple: #6b3fa0;
+      --pi-purple-dark: #4c2882;
+      --pi-green: #22c55e;
+      --pi-green-bright: #4ade80;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --border-subtle: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', 'Inter', Tahoma, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* =====================
+       GLASSMORPHISM NAVBAR
+    ===================== */
+    .navbar {
+      background: rgba(9, 13, 22, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 26px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: white;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+    }
+
+    .logo span {
+      background: linear-gradient(90deg, #60a5fa, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .menu a {
+      color: #cbd5e1;
+      font-weight: 600;
+      font-size: 15px;
+      transition: 0.25s ease;
+      position: relative;
+    }
+
+    .menu a:hover {
+      color: #ffffff;
+    }
+
+    .menu a::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: #38bdf8;
+      transition: 0.25s ease;
+      border-radius: 2px;
+    }
+
+    .menu a:hover::after {
+      width: 100%;
+    }
+
+    .nav-pi-btn {
+      padding: 9px 18px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--pi-purple), #8b5cf6);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pi-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(107, 63, 160, 0.45);
+    }
+
+    /* =====================
+       MODERN ENTERPRISE HERO
+    ===================== */
+    .hero {
+      position: relative;
+      padding: 85px 5% 95px;
+      background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.28), transparent 45%),
+                  radial-gradient(circle at 80% 30%, rgba(107, 63, 160, 0.26), transparent 45%),
+                  linear-gradient(180deg, #090d16 0%, #0f172a 100%);
+      color: #ffffff;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .hero-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pi-green-bright);
+      box-shadow: 0 0 10px var(--pi-green-bright);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(16px, 2vw, 19px);
+      color: #cbd5e1;
+      max-width: 720px;
+      margin: 0 auto 32px;
+    }
+
+    /* Integrated Hero Search */
+    .hero-search-wrap {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      position: relative;
+    }
+
+    .hero-search-wrap input {
+      width: 100%;
+      padding: 18px 54px 18px 24px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      font-size: 16px;
+      outline: none;
+      transition: 0.25s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-search-wrap input::placeholder {
+      color: #94a3b8;
+    }
+
+    .hero-search-wrap input:focus {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18);
+    }
+
+    .hero-search-icon {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .pi-login-btn {
+      padding: 14px 30px;
+      background: linear-gradient(135deg, #6b3fa0, #4f46e5);
+      color: #ffffff;
+      border-radius: 12px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      box-shadow: 0 10px 24px rgba(107, 63, 160, 0.35);
+    }
+
+    .pi-login-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(107, 63, 160, 0.5);
+    }
+
+    .pi-login-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .hero-btn {
+      padding: 14px 30px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: 0.25s ease;
+    }
+
+    .hero-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .pi-user-bar {
+      margin-top: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #86efac;
+      min-height: 22px;
+    }
+
+    .hero-stats {
+      margin-top: 46px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .stat-item span {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    /* =====================
+       CALCULATORS SECTION
+    ===================== */
+    .calc-section {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 64px 5% 40px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-tag {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 600px;
+    }
+
+    /* Category Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .filter-btn {
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--text-main);
+      color: #ffffff;
+      border-color: var(--text-main);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
+    }
+
+    /* Calculator Cards Grid */
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 22px;
+    }
+
+    .calc-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .calc-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
+      opacity: 0;
+      transition: 0.25s ease;
+    }
+
+    .calc-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: #cbd5e1;
+    }
+
+    .calc-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .calc-card .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      border: 1px solid #dbeafe;
+    }
+
+    .card-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .calc-card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .calc-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+      line-height: 1.55;
+    }
+
+    /* Modern Payment CTA Button with Green Pi Symbol */
+    .calc-pay-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e1b4b, #4c1d95);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 6px 16px rgba(76, 29, 149, 0.22);
+    }
+
+    .calc-pay-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #312e81, #6b3fa0);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(107, 63, 160, 0.35);
+    }
+
+    .calc-pay-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .pi-amount {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .pi-green-symbol {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Times New Roman', Georgia, serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: #22c55e;
+      text-shadow: 0 0 10px rgba(34, 197, 94, 0.55);
+      line-height: 1;
+    }
+
+    .calc-pay-msg {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      min-height: 18px;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    /* =====================
+       PROMO BANNER SLIDER
+    ===================== */
+    .banner-slider {
+      max-width: 1260px;
+      width: 90%;
+      margin: 35px auto;
+      overflow: hidden;
+      border-radius: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .banner-track {
+      display: flex;
+      width: 300%;
+      animation: moveBanner 16s infinite ease-in-out;
+    }
+
+    .banner {
+      width: 33.333%;
+      padding: 46px 32px;
+      text-align: center;
+      color: white;
+    }
+
+    .banner h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .banner p {
+      font-size: 17px;
+      opacity: 0.92;
+      margin-bottom: 22px;
+    }
+
+    .banner a {
+      display: inline-block;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 12px 30px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      transition: 0.2s ease;
+    }
+
+    .banner a:hover {
+      transform: scale(1.03);
+    }
+
+    .banner1 {
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+    }
+
+    .banner2 {
+      background: linear-gradient(135deg, #7c3aed, #db2777);
+    }
+
+    .banner3 {
+      background: linear-gradient(135deg, #059669, #0284c7);
+    }
+
+    @keyframes moveBanner {
+      0%, 30% { transform: translateX(0); }
+      33%, 63% { transform: translateX(33.333%); }
+      66%, 96% { transform: translateX(66.666%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* =====================
+       AD SLOT
+    ===================== */
+    .ad-area {
+      max-width: 1260px;
+      width: 90%;
+      margin: 36px auto;
+    }
+
+    .ad-title {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .fake-ad {
+      height: 100px;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    /* =====================
+       ALIEXPRESS DEALS
+    ===================== */
+    .deals-section {
+      background: #f1f5f9;
+      padding: 70px 5%;
+      margin-top: 40px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .deals-container {
+      max-width: 1260px;
+      margin: auto;
+    }
+
+    .deals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+    }
+
+    .deal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      transition: 0.28s ease;
+    }
+
+    .deal-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .deal-image {
+      height: 185px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      color: white;
+    }
+
+    .electronics {
+      background: linear-gradient(135deg, #1d4ed8, #06b6d4);
+    }
+
+    .fashion {
+      background: linear-gradient(135deg, #db2777, #f43f5e);
+    }
+
+    .home {
+      background: linear-gradient(135deg, #059669, #65a30d);
+    }
+
+    .deal-content {
+      padding: 24px;
+    }
+
+    .deal-content h3 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .deal-content p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .deal-button {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.2s ease;
+    }
+
+    .deal-button:hover {
+      background: var(--primary-hover);
+    }
+
+    /* =====================
+       FOOTER
+    ===================== */
+    .affiliate-note {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 5%;
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    footer {
+      background: var(--bg-dark);
+      color: #ffffff;
+      padding: 64px 5% 28px;
+    }
+
+    .footer-grid {
+      max-width: 1260px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 36px;
+    }
+
+    footer h2, footer h3 {
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    footer p, footer a {
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.9;
+      transition: 0.2s;
+    }
+
+    footer a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      max-width: 1260px;
+      margin: 36px auto 0;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .menu {
+        display: none;
+      }
+      .hero {
+        padding: 60px 5% 70px;
+      }
+      .hero-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-badge">∑</div>
+      <div>Smart<span>Calc</span></div>
+    </a>
+
+    <div class="menu">
+      <a href="index.html">الرئيسية</a>
+      <a href="#calculators">الحاسبات</a>
+      <a href="blog.html">المقالات</a>
+      <a href="#contact">اتصل بنا</a>
+    </div>
+
+    <button type="button" class="nav-pi-btn" onclick="loginWithPi()">
+      <span>دخول Pi</span>
+    </button>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill">
+        <span class="dot"></span>
+        <span>منصة الحاسبات الذكية المتكاملة مع شبكة Pi</span>
+      </div>
+
+      <h1>جميع الحاسبات التي تحتاجها، <span>في مكان واحد</span></h1>
+
+      <p>
+        أدوات حسابية فائقة الدقة للمال، الصحة، الهندسة، والرياضيات بتجربة استخدام فورية ومدعومة بالدفع عبر Pi Network.
+      </p>
+
+      <div class="hero-search-wrap">
+        <span class="hero-search-icon">🔍</span>
+        <input id="searchInput" type="text" placeholder="ابحث عن حاسبة (مثال: النسبة المئوية، BMI، العملات، القروض...)">
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" id="piLoginBtn" class="pi-login-btn" onclick="loginWithPi()">
+          الدخول إلى Pi
+        </button>
+        <a href="#calculators" class="hero-btn">استكشف الحاسبات</a>
+      </div>
+
+      <div id="piUserStatus" class="pi-user-bar"></div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <strong>+20</strong>
+          <span>حاسبة متخصصة</span>
+        </div>
+        <div class="stat-item">
+          <strong>0.0001 <span style="color:#4ade80;">π</span></strong>
+          <span>رسوم وصول رمزية</span>
+        </div>
+        <div class="stat-item">
+          <strong>100%</strong>
+          <span>دقة وسرعة فورية</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATORS SECTION -->
+  <section id="calculators" class="calc-section">
+    <div class="section-header">
+      <span class="section-tag">الأدوات الذكية</span>
+      <h2>استكشف جميع الحاسبات</h2>
+      <p>اختر الحاسبة المناسبة لاحتياجك وابدأ الاستخدام مباشرة عبر شبكة Pi</p>
+    </div>
+
+    <div class="filter-tabs">
+      <button type="button" class="filter-btn active" data-filter="all">الكل (20)</button>
+      <button type="button" class="filter-btn" data-filter="finance">مالية وعملات</button>
+      <button type="button" class="filter-btn" data-filter="health">الصحة واللياقة</button>
+      <button type="button" class="filter-btn" data-filter="math">رياضيات وهندسة</button>
+      <button type="button" class="filter-btn" data-filter="convert">تحويلات ووحدات</button>
+    </div>
+
+    <div class="calculator-grid">
+
+      <div class="calc-card" data-category="finance">
+        <div>
+          <div class="card-top">
+            <div class="icon">%</div>
+            <span class="card-badge">مالية</span>
+          </div>
+          <h3>حاسبة النسبة المئوية</h3>
+          <p>حساب الخصومات والنسب المئوية والزيادات بدقة.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'حاسبة النسبة المئوية', 'calc-percentage.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="finance">
+        <div>
+          <div class="card-top">
+            <div class="icon">💱</div>
+            <span class="card-badge">مالية</span>
+          </div>
+          <h3>محول العملات</h3>
+          <p>تحويل العملات العالمية بسرعة وسهولة.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'محول العملات', 'calc-currency.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="math">
+        <div>
+          <div class="card-top">
+            <div class="icon">📐</div>
+            <span class="card-badge">هندسة</span>
+          </div>
+          <h3>حاسبة المساحة</h3>
+          <p>حساب مساحة الأشكال الهندسية المختلفة.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'حاسبة المساحة', 'calc-area.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="health">
+        <div>
+          <div class="card-top">
+            <div class="icon">⚖️</div>
+            <span class="card-badge">صحة</span>
+          </div>
+          <h3>الوزن المثالي</h3>
+          <p>حساب الوزن الصحي المناسب لطولك وجسمك.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'الوزن المثالي', 'calc-ideal-weight.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="health">
+        <div>
+          <div class="card-top">
+            <div class="icon">🏃</div>
+            <span class="card-badge">صحة</span>
+          </div>
+          <h3>مؤشر كتلة الجسم BMI</h3>
+          <p>تقييم حالة الجسم الصحية ومؤشر الكتلة.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'مؤشر كتلة الجسم BMI', 'calc-bmi.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="health">
+        <div>
+          <div class="card-top">
+            <div class="icon">🔥</div>
+            <span class="card-badge">صحة</span>
+          </div>
+          <h3>BMR معدل الحرق</h3>
+          <p>حساب السعرات الحرارية اليومية الأساسية.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'BMR معدل الحرق', 'calc-bmr.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="health">
+        <div>
+          <div class="card-top">
+            <div class="icon">💧</div>
+            <span class="card-badge">صحة</span>
+          </div>
+          <h3>حاسبة الماء اليومية</h3>
+          <p>تحديد كمية الماء المناسبة لجسمك يومياً.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'حاسبة الماء اليومية', 'calc-water-intake.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="health">
+        <div>
+          <div class="card-top">
+            <div class="icon">🤰</div>
+            <span class="card-badge">صحة</span>
+          </div>
+          <h3>حاسبة الحمل</h3>
+          <p>حساب موعد الولادة المتوقع وأسابيع الحمل.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'حاسبة الحمل', 'calc-pregnancy.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="math">
+        <div>
+          <div class="card-top">
+            <div class="icon">🔢</div>
+            <span class="card-badge">رياضيات</span>
+          </div>
+          <h3>حاسبة الكسور</h3>
+          <p>إجراء العمليات الحسابية على الكسور وتبسيطها.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'حاسبة الكسور', 'calc-fractions.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="math">
+        <div>
+          <div class="card-top">
+            <div class="icon">x²</div>
+            <span class="card-badge">رياضيات</span>
+          </div>
+          <h3>حاسبة الأسس</h3>
+          <p>حساب القوى والأسس الرياضية بسرعة.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'حاسبة الأسس', 'calc-exponents.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="math">
+        <div>
+          <div class="card-top">
+            <div class="icon">√</div>
+            <span class="card-badge">رياضيات</span>
+          </div>
+          <h3>حاسبة الجذور</h3>
+          <p>حساب الجذور التربيعية والتكعيبية والنونية.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'حاسبة الجذور', 'calc-roots.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="math">
+        <div>
+          <div class="card-top">
+            <div class="icon">🔬</div>
+            <span class="card-badge">علمية</span>
+          </div>
+          <h3>الحاسبة العلمية</h3>
+          <p>عمليات رياضية ودوال مثلثية متقدمة.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'الحاسبة العلمية', 'calc-scientific.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="math">
+        <div>
+          <div class="card-top">
+            <div class="icon">📊</div>
+            <span class="card-badge">إحصاء</span>
+          </div>
+          <h3>حاسبة الإحصاء</h3>
+          <p>حساب المتوسط والانحراف المعياري والتباين.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'حاسبة الإحصاء', 'calc-statistics.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="convert">
+        <div>
+          <div class="card-top">
+            <div class="icon">🌡️</div>
+            <span class="card-badge">تحويل</span>
+          </div>
+          <h3>تحويل الحرارة</h3>
+          <p>تحويل فوري بين مئوية وفهرنهايت وكلفن.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'تحويل الحرارة', 'calc-temperature.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="math">
+        <div>
+          <div class="card-top">
+            <div class="icon">📦</div>
+            <span class="card-badge">هندسة</span>
+          </div>
+          <h3>حاسبة الحجم</h3>
+          <p>حساب أحجام المجسمات والأشكال ثلاثية الأبعاد.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'حاسبة الحجم', 'calc-volume.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="convert">
+        <div>
+          <div class="card-top">
+            <div class="icon">🔄</div>
+            <span class="card-badge">تحويل</span>
+          </div>
+          <h3>تحويل الوحدات</h3>
+          <p>تحويل وحدات الطول والوزن والمسافة والسرعة.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'تحويل الوحدات', 'calc-unit-converter.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="math">
+        <div>
+          <div class="card-top">
+            <div class="icon">📈</div>
+            <span class="card-badge">إحصاء</span>
+          </div>
+          <h3>المتوسطات</h3>
+          <p>حساب المتوسط الحسابي والوسيط والمنوال.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'المتوسطات', 'calc-averages.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="math">
+        <div>
+          <div class="card-top">
+            <div class="icon">🎲</div>
+            <span class="card-badge">رياضيات</span>
+          </div>
+          <h3>الاحتمالات</h3>
+          <p>حساب احتمالات الأحداث والتوافيق والتباديل.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'الاحتمالات', 'calc-probability.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="math">
+        <div>
+          <div class="card-top">
+            <div class="icon">⚖️</div>
+            <span class="card-badge">رياضيات</span>
+          </div>
+          <h3>النسب والتناسب</h3>
+          <p>حل مسائل النسبة والتناسب والمجهول الرابع.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'النسب والتناسب', 'calc-ratios.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card" data-category="math">
+        <div>
+          <div class="card-top">
+            <div class="icon">0.1</div>
+            <span class="card-badge">رياضيات</span>
+          </div>
+          <h3>الأرقام العشرية</h3>
+          <p>عمليات الحساب العشري والتقريب الدقيق.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'الأرقام العشرية', 'calc-decimals.html')">
+            <span>دفع</span> <span class="pi-amount">0.0001</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROMO SLIDER -->
+  <div class="banner-slider">
+    <div class="banner-track">
+      <div class="banner banner1">
+        <h2>🔥 عروض AliExpress الكبرى</h2>
+        <p>خصومات تصل إلى 70% على آلاف المنتجات المختارة.</p>
+        <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=d987c32b" target="_blank">تسوق الآن</a>
+      </div>
+
+      <div class="banner banner2">
+        <h2>📱 أحدث الإلكترونيات</h2>
+        <p>هواتف وأجهزة ذكية وإكسسوارات بأسعار مميزة.</p>
+        <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=58dc81f3" target="_blank">شاهد العروض</a>
+      </div>
+
+      <div class="banner banner3">
+        <h2>🎁 عروض اليوم الحصرية</h2>
+        <p>أفضل التخفيضات اليومية لفترة محدودة.</p>
+        <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=0f80f9bb" target="_blank">احصل على الخصم</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- AD 1 -->
+  <section class="ad-area">
+    <div class="ad-title">إعلان</div>
+    <div class="fake-ad">مساحة إعلانية</div>
+  </section>
+
+  <!-- ALIEXPRESS DEALS -->
+  <section class="deals-section">
+    <div class="deals-container">
+      <div class="section-header">
+        <span class="section-tag">عروض الشركاء</span>
+        <h2>🔥 أحدث عروض AliExpress</h2>
+        <p>منتجات مختارة بعناية وبأسعار مخفضة عبر روابط العمولة</p>
+      </div>
+
+      <div class="deals-grid">
+        <div class="deal-card">
+          <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=d987c32b" target="_blank">
+            <div class="deal-image electronics">📱</div>
+            <div class="deal-content">
+              <h3>إلكترونيات ذكية</h3>
+              <p>هواتف، سماعات، ساعات ذكية وإكسسوارات حديثة.</p>
+              <span class="deal-button">تسوق الآن</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="deal-card">
+          <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=58dc81f3" target="_blank">
+            <div class="deal-image fashion">👕</div>
+            <div class="deal-content">
+              <h3>الموضة والأزياء</h3>
+              <p>ملابس وأحذية وحقائب عصرية بخصومات رائعة.</p>
+              <span class="deal-button">شاهد العروض</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="deal-card">
+          <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=0f80f9bb" target="_blank">
+            <div class="deal-image home">🏠</div>
+            <div class="deal-content">
+              <h3>المنزل والمطبخ</h3>
+              <p>أفضل المنتجات والأدوات المنزلية بأسعار مميزة.</p>
+              <span class="deal-button">احصل على الخصم</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AD 2 -->
+  <section class="ad-area">
+    <div class="ad-title">إعلان</div>
+    <div class="fake-ad">مساحة إعلانية</div>
+  </section>
+
+  <!-- AFFILIATE NOTICE -->
+  <div class="affiliate-note">
+    قد يحتوي هذا الموقع على روابط تسويقية. عند الشراء من خلال بعض الروابط قد نحصل على عمولة بدون أي تكلفة إضافية عليك.
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h2>SmartCalc Hub</h2>
+        <p>منصة إلكترونية عصرية تضم أفضل الحاسبات المالية والصحية والرياضية مع تكامل الدفع عبر Pi Network.</p>
+      </div>
+
+      <div>
+        <h3>روابط سريعة</h3>
+        <p><a href="index.html">الرئيسية</a></p>
+        <p><a href="#calculators">الحاسبات</a></p>
+        <p><a href="blog.html">المقالات</a></p>
+      </div>
+
+      <div id="contact">
+        <h3>العروض</h3>
+        <p><a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=d987c32b" target="_blank">📱 الإلكترونيات</a></p>
+        <p><a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=58dc81f3" target="_blank">👕 الموضة</a></p>
+        <p><a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=0f80f9bb" target="_blank">🏠 المنزل</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 SmartCalc Hub - جميع الحقوق محفوظة
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // البحث والتصفية حسب الفئة
+    const searchInput = document.getElementById("searchInput");
+    const cards = document.querySelectorAll(".calc-card");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    let activeCategory = "all";
+
+    function filterCalculators() {
+      const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
+
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const category = card.getAttribute("data-category");
+        const matchesSearch = text.includes(query);
+        const matchesCategory = activeCategory === "all" || category === activeCategory;
+
+        card.style.display = (matchesSearch && matchesCategory) ? "flex" : "none";
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", filterCalculators);
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.getAttribute("data-filter");
+        filterCalculators();
+      });
+    });
+
+    // Pi SDK Authentication & Payment Integration
+    let currentUser = null;
+    const CALC_PAYMENT_AMOUNT = 0.0001;
+
+    function initPiSdk() {
+      if (!window.Pi) return;
+      try {
+        window.Pi.init({ version: "2.0", sandbox: true });
+      } catch (err) {
+        console.error("Pi.init error:", err);
+      }
+    }
+
+    function onIncompletePaymentFound(payment) {
+      console.warn("Incomplete payment found:", payment);
+    }
+
+    function setPiUserStatus(text) {
+      const userStatusEl = document.getElementById("piUserStatus");
+      if (userStatusEl) userStatusEl.textContent = text;
+    }
+
+    async function loginWithPi() {
+      const loginBtn = document.getElementById("piLoginBtn");
+
+      if (!window.Pi) {
+        setPiUserStatus("يرجى فتح الموقع داخل Pi Browser لتسجيل الدخول إلى Pi.");
+        return;
+      }
+
+      try {
+        if (loginBtn) loginBtn.disabled = true;
+        setPiUserStatus("جاري تسجيل الدخول إلى Pi...");
+        const authResult = await window.Pi.authenticate(["username", "payments", "wallet_address"], onIncompletePaymentFound);
+        currentUser = authResult.user;
+        const username = currentUser && currentUser.username ? currentUser.username : "مستخدم Pi";
+        setPiUserStatus("تم الدخول إلى Pi بحساب: @" + username);
+      } catch (err) {
+        setPiUserStatus("تعذر الدخول إلى Pi: " + (err && err.message ? err.message : err));
+      } finally {
+        if (loginBtn) loginBtn.disabled = false;
+      }
+    }
+
+    async function payAndOpenCalculator(btn, calcName, calcPage) {
+      const msgBox = btn && btn.nextElementSibling && btn.nextElementSibling.classList.contains("calc-pay-msg")
+        ? btn.nextElementSibling
+        : null;
+
+      const updateMsg = (text) => {
+        if (msgBox) msgBox.textContent = text;
+      };
+
+      if (!window.Pi) {
+        updateMsg("يرجى فتح الموقع داخل Pi Browser.");
+        return;
+      }
+
+      try {
+        if (btn) btn.disabled = true;
+        updateMsg("جاري التحقق من الحساب...");
+
+        if (!currentUser) {
+          const authResult = await window.Pi.authenticate(["username", "payments", "wallet_address"], onIncompletePaymentFound);
+          currentUser = authResult.user;
+          const username = currentUser && currentUser.username ? currentUser.username : "مستخدم Pi";
+          setPiUserStatus("تم الدخول إلى Pi بحساب: @" + username);
+        }
+
+        updateMsg("جاري فتح نافذة الدفع (0.0001 π)...");
+
+        window.Pi.createPayment(
+          {
+            amount: CALC_PAYMENT_AMOUNT,
+            memo: "دفع " + calcName + " (0.0001 Pi)",
+            metadata: {
+              calculator: calcName,
+              page: calcPage,
+              amount: CALC_PAYMENT_AMOUNT
+            }
+          },
+          {
+            onReadyForServerApproval: function (paymentId) {
+              updateMsg("بانتظار الاعتماد... (" + paymentId + ")");
+            },
+            onReadyForServerCompletion: function (paymentId, txid) {
+              updateMsg("تم الدفع (0.0001 π). جاري فتح الحاسبة...");
+              if (btn) btn.disabled = false;
+              if (calcPage) {
+                window.location.href = calcPage;
+              }
+            },
+            onCancel: function (paymentId) {
+              updateMsg("تم إلغاء الدفع.");
+              if (btn) btn.disabled = false;
+            },
+            onError: function (error) {
+              updateMsg("حدث خطأ: " + (error && error.message ? error.message : "تحقق من الإعدادات"));
+              if (btn) btn.disabled = false;
+            }
+          }
+        );
+      } catch (error) {
+        updateMsg("تعذر بدء الدفع: " + (error && error.message ? error.message : error));
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", initPiSdk);
+  </script>
+
+</body>
+</html>
