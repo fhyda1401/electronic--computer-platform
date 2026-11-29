@@ -1478,14 +1478,43 @@
             }
           },
           {
-            onReadyForServerApproval: function (paymentId) {
-              updateMsg("بانتظار الاعتماد... (" + paymentId + ")");
+            onReadyForServerApproval: async function (paymentId) {
+              try {
+                updateMsg("جاري اعتماد المعاملة...");
+                const res = await fetch("/api/approve", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ paymentId })
+                });
+                if (!res.ok) {
+                  const errData = await res.json().catch(() => ({}));
+                  throw new Error(errData.error || "فشل اعتماد المعاملة من الخادم");
+                }
+              } catch (err) {
+                updateMsg("خطأ في الاعتماد: " + (err && err.message ? err.message : err));
+                if (btn) btn.disabled = false;
+              }
             },
-            onReadyForServerCompletion: function (paymentId, txid) {
-              updateMsg("تم الدفع (0.0001 π). جاري فتح الحاسبة...");
-              if (btn) btn.disabled = false;
-              if (calcPage) {
-                window.location.href = calcPage;
+            onReadyForServerCompletion: async function (paymentId, txid) {
+              try {
+                updateMsg("جاري إتمام المعاملة...");
+                const res = await fetch("/api/complete", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ paymentId, txid })
+                });
+                if (!res.ok) {
+                  const errData = await res.json().catch(() => ({}));
+                  throw new Error(errData.error || "فشل إتمام المعاملة من الخادم");
+                }
+                updateMsg("تم الدفع (0.0001 π). جاري فتح الحاسبة...");
+                if (btn) btn.disabled = false;
+                if (calcPage) {
+                  window.location.href = calcPage;
+                }
+              } catch (err) {
+                updateMsg("خطأ في الإكمال: " + (err && err.message ? err.message : err));
+                if (btn) btn.disabled = false;
               }
             },
             onCancel: function (paymentId) {
