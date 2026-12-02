@@ -24,6 +24,8 @@
       --pi-purple-dark: #4c2882;
       --pi-green: #22c55e;
       --pi-green-bright: #4ade80;
+      --support-amber: #f59e0b;
+      --support-amber-dark: #d97706;
       --text-main: #0f172a;
       --text-muted: #475569;
       --text-light: #94a3b8;
@@ -72,6 +74,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
+      gap: 12px;
     }
 
     .logo {
@@ -135,6 +138,32 @@
 
     .menu a:hover::after {
       width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-support-btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-support-btn:hover {
+      background: rgba(245, 158, 11, 0.24);
+      transform: translateY(-1px);
     }
 
     .nav-pi-btn {
@@ -317,6 +346,24 @@
     .hero-btn:hover {
       background: rgba(255, 255, 255, 0.18);
       transform: translateY(-2px);
+    }
+
+    .hero-support-btn {
+      padding: 14px 26px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
+    }
+
+    .hero-support-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(245, 158, 11, 0.42);
     }
 
     .pi-user-bar {
@@ -757,6 +804,189 @@
     }
 
     /* =====================
+       FLOATING SUPPORT BUTTON & MODAL
+    ===================== */
+    .floating-support-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 1200;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(234, 88, 12, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.25s ease;
+    }
+
+    .floating-support-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 34px rgba(234, 88, 12, 0.48);
+    }
+
+    .footer-support-btn {
+      margin-top: 12px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      border: none;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s ease;
+    }
+
+    .footer-support-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .support-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .support-modal-backdrop.open {
+      display: flex;
+    }
+
+    .support-modal {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      animation: modalFadeIn 0.22s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .support-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .support-modal-header h3 {
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .support-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .support-close-btn:hover {
+      background: #fee2e2;
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #f8fafc;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .form-group textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .support-submit-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .support-submit-btn:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    }
+
+    .support-feedback {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      min-height: 20px;
+      color: #059669;
+    }
+
+    /* =====================
        FOOTER
     ===================== */
     .affiliate-note {
@@ -808,16 +1038,28 @@
       font-size: 13px;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 860px) {
       .menu {
         display: none;
       }
+      .nav-support-btn span.btn-label {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
       .hero {
         padding: 60px 5% 70px;
       }
       .hero-stats {
         grid-template-columns: repeat(3, 1fr);
         gap: 8px;
+      }
+      .floating-support-btn {
+        bottom: 16px;
+        left: 16px;
+        padding: 11px 16px;
+        font-size: 13px;
       }
     }
   </style>
@@ -839,9 +1081,16 @@
       <a href="#contact">اتصل بنا</a>
     </div>
 
-    <button type="button" class="nav-pi-btn" onclick="loginWithPi()">
-      <span>دخول Pi</span>
-    </button>
+    <div class="nav-actions">
+      <button type="button" class="nav-support-btn" onclick="openSupportModal()" title="خدمة العملاء والشكاوى">
+        <span>🎧</span>
+        <span class="btn-label">خدمة العملاء</span>
+      </button>
+
+      <button type="button" class="nav-pi-btn" onclick="loginWithPi()">
+        <span>دخول Pi</span>
+      </button>
+    </div>
   </nav>
 
   <!-- HERO SECTION -->
@@ -868,6 +1117,9 @@
           الدخول إلى Pi
         </button>
         <a href="#calculators" class="hero-btn">استكشف الحاسبات</a>
+        <button type="button" class="hero-support-btn" onclick="openSupportModal()">
+          🎧 خدمة العملاء والشكاوى
+        </button>
       </div>
 
       <div id="piUserStatus" class="pi-user-bar"></div>
@@ -1336,8 +1588,54 @@
     قد يحتوي هذا الموقع على روابط تسويقية. عند الشراء من خلال بعض الروابط قد نحصل على عمولة بدون أي تكلفة إضافية عليك.
   </div>
 
+  <!-- FLOATING CUSTOMER SUPPORT BUTTON -->
+  <button type="button" class="floating-support-btn" onclick="openSupportModal()">
+    <span>🎧</span>
+    <span>خدمة العملاء / شكوى</span>
+  </button>
+
+  <!-- CUSTOMER SUPPORT / COMPLAINT MODAL -->
+  <div id="supportModal" class="support-modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="support-modal" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle">
+      <div class="support-modal-header">
+        <h3 id="supportModalTitle">🎧 خدمة العملاء وتقديم الشكاوى</h3>
+        <button type="button" class="support-close-btn" onclick="closeSupportModal()" aria-label="إغلاق">×</button>
+      </div>
+
+      <form id="complaintForm" onsubmit="submitComplaint(event)">
+        <div class="form-group">
+          <label for="complaintType">نوع البلاغ أو الشكوى</label>
+          <select id="complaintType" required>
+            <option value="مشكلة في الدفع عبر Pi">مشكلة في الدفع عبر Pi</option>
+            <option value="عطل أو خطأ في حاسبة">عطل أو خطأ في حاسبة</option>
+            <option value="مشكلة في تسجيل الدخول">مشكلة في تسجيل الدخول</option>
+            <option value="اقتراح أو استفسار عام">اقتراح أو استفسار عام</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="complaintUser">اسم المستخدم في Pi أو البريد الإلكتروني</label>
+          <input id="complaintUser" type="text" placeholder="مثال: @username أو email@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="complaintRef">اسم الحاسبة أو رقم المعاملة (اختياري)</label>
+          <input id="complaintRef" type="text" placeholder="مثال: حاسبة النسبة المئوية أو Payment ID">
+        </div>
+
+        <div class="form-group">
+          <label for="complaintDetails">تفاصيل المشكلة أو الشكوى</label>
+          <textarea id="complaintDetails" placeholder="اشرح المشكلة التي واجهتك بوضوح لنساعدك بأسرع وقت..." required></textarea>
+        </div>
+
+        <button type="submit" class="support-submit-btn">إرسال الشكوى وحفظ رقم التذكرة</button>
+        <div id="supportFeedback" class="support-feedback"></div>
+      </form>
+    </div>
+  </div>
+
   <!-- FOOTER -->
-  <footer>
+  <footer id="contact">
     <div class="footer-grid">
       <div>
         <h2>SmartCalc Hub</h2>
@@ -1351,7 +1649,15 @@
         <p><a href="blog.html">المقالات</a></p>
       </div>
 
-      <div id="contact">
+      <div>
+        <h3>خدمة العملاء والدعم</h3>
+        <p>واجهت مشكلة أثناء الدفع أو استخدام إحدى الحاسبات؟ تواصل معنا مباشرة.</p>
+        <button type="button" class="footer-support-btn" onclick="openSupportModal()">
+          🎧 تقديم شكوى أو بلاغ مشكلة
+        </button>
+      </div>
+
+      <div>
         <h3>العروض</h3>
         <p><a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=d987c32b" target="_blank">📱 الإلكترونيات</a></p>
         <p><a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=58dc81f3" target="_blank">👕 الموضة</a></p>
@@ -1397,6 +1703,71 @@
         filterCalculators();
       });
     });
+
+    // نافذة خدمة العملاء والشكاوى
+    function openSupportModal(prefillRef = "") {
+      const modal = document.getElementById("supportModal");
+      const refInput = document.getElementById("complaintRef");
+      const userInput = document.getElementById("complaintUser");
+      const feedback = document.getElementById("supportFeedback");
+
+      if (feedback) feedback.textContent = "";
+      if (prefillRef && refInput) {
+        refInput.value = prefillRef;
+      }
+      if (currentUser && currentUser.username && userInput && !userInput.value) {
+        userInput.value = "@" + currentUser.username;
+      }
+      if (modal) {
+        modal.classList.add("open");
+      }
+    }
+
+    function closeSupportModal() {
+      const modal = document.getElementById("supportModal");
+      if (modal) {
+        modal.classList.remove("open");
+      }
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target && event.target.id === "supportModal") {
+        closeSupportModal();
+      }
+    }
+
+    function submitComplaint(event) {
+      event.preventDefault();
+      const type = document.getElementById("complaintType").value;
+      const user = document.getElementById("complaintUser").value.trim();
+      const ref = document.getElementById("complaintRef").value.trim();
+      const details = document.getElementById("complaintDetails").value.trim();
+      const feedback = document.getElementById("supportFeedback");
+
+      const ticketId = "TCK-" + Math.floor(100000 + Math.random() * 900000);
+      const complaintRecord = {
+        ticketId,
+        type,
+        user,
+        ref,
+        details,
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const existing = JSON.parse(localStorage.getItem("smartcalc_complaints") || "[]");
+        existing.unshift(complaintRecord);
+        localStorage.setItem("smartcalc_complaints", JSON.stringify(existing));
+      } catch (e) {
+        console.warn("LocalStorage unavailable:", e);
+      }
+
+      if (feedback) {
+        feedback.textContent = "تم تسجيل شكواك بنجاح! رقم التذكرة: " + ticketId;
+      }
+
+      document.getElementById("complaintDetails").value = "";
+    }
 
     // Pi SDK Authentication & Payment Integration
     let currentUser = null;
