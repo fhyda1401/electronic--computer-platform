@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة إدارة SmartCalc Hub | Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-panel: #111827;
+      --bg-input: #0f172a;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent-green: #4ade80;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
+    body { background: var(--bg-dark); color: var(--text-main); padding: 24px 5%; line-height: 1.65; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 18px 22px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .topbar h1 { font-size: 21px; font-weight: 900; color: #60a5fa; }
+
+    .auth-box { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .auth-box input, .auth-box select {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: var(--bg-input);
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    button {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    button:hover { background: var(--primary-hover); }
+    button.secondary { background: #1e293b; border: 1px solid #334155; }
+    button.secondary:hover { background: #334155; }
+
+    .status-note {
+      background: rgba(37, 99, 235, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      color: #bfdbfe;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .kpi-card span { font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px; }
+    .kpi-card strong { font-size: 24px; font-weight: 900; color: var(--accent-green); }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+
+    .panel h2 { font-size: 18px; font-weight: 800; margin-bottom: 14px; color: #e2e8f0; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 620px; }
+    th, td { padding: 11px 12px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    th { color: #93c5fd; font-weight: 800; }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(34,197,94,0.15);
+      color: var(--accent-green);
+      display: inline-block;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 16px 4%; }
+      .auth-box input, .auth-box select, button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h1>🛡️ لوحة متابعة وإدارة SmartCalc Hub عن بُعد</h1>
+    <div class="auth-box">
+      <select id="dataSourceMode">
+        <option value="remote">السيرفر عن بُعد (/api/admin/overview)</option>
+        <option value="local">بيانات المتصفح المحلية (LocalStorage)</option>
+      </select>
+      <input id="serverBaseUrl" type="text" placeholder="رابط السيرفر (مثال: https://api.example.com)">
+      <input id="adminKeyInput" type="password" placeholder="أدخل مفتاح الأدمن السري">
+      <button type="button" onclick="loadDashboard()">تحديث البيانات</button>
+      <button type="button" class="secondary" onclick="exportJson()">تصدير JSON</button>
+    </div>
+  </div>
+
+  <div id="syncStatus" class="status-note">
+    أدخل مفتاح الأدمن السري واضغط <strong>تحديث البيانات</strong> لجلب الإحصاءات والمستخدمين واستخدام الحاسبات.
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card"><span>المسجلون في التطبيق</span><strong id="kpiUsers">0</strong></div>
+    <div class="kpi-card"><span>مرات استخدام الحاسبات</span><strong id="kpiCalcUses">0</strong></div>
+    <div class="kpi-card"><span>إجمالي المدفوعات (π)</span><strong id="kpiPiTotal">0 π</strong></div>
+    <div class="kpi-card"><span>الشكاوى والبلاغات</span><strong id="kpiComplaints">0</strong></div>
+  </div>
+
+  <div class="panel">
+    <h2>👥 سجل المستخدمين المسجلين عبر Pi</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>المستخدم</th>
+          <th>عدد الدخول</th>
+          <th>استخدام الحاسبات</th>
+          <th>إجمالي الدفع (π)</th>
+          <th>الجهاز</th>
+          <th>آخر ظهور</th>
+        </tr>
+      </thead>
+      <tbody id="usersTableBody">
+        <tr><td colspan="6">لا توجد بيانات بعد</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>🧮 سجل استخدام الحاسبات والنشاط المباشر</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>النوع</th>
+          <th>المستخدم</th>
+          <th>الحاسبة / التفاصيل</th>
+          <th>القيمة</th>
+          <th>الوقت</th>
+        </tr>
+      </thead>
+      <tbody id="eventsTableBody">
+        <tr><td colspan="5">لا توجد أحداث مسجلة بعد</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const ADMIN_PREFS_KEY = "smartcalc_admin_prefs_v1";
+    let latestSnapshot = { users: [], events: [], stats: {} };
+
+    function savePrefs() {
+      try {
+        const baseUrl = document.getElementById("serverBaseUrl").value.trim();
+        const mode = document.getElementById("dataSourceMode").value;
+        localStorage.setItem(ADMIN_PREFS_KEY, JSON.stringify({ baseUrl, mode }));
+      } catch (e) {}
+    }
+
+    function restorePrefs() {
+      try {
+        const raw = localStorage.getItem(ADMIN_PREFS_KEY);
+        if (!raw) return;
+        const prefs = JSON.parse(raw);
+        if (prefs.baseUrl) document.getElementById("serverBaseUrl").value = prefs.baseUrl;
+        if (prefs.mode) document.getElementById("dataSourceMode").value = prefs.mode;
+      } catch (e) {}
+    }
+
+    function buildLocalSnapshot() {
+      const usersMap = JSON.parse(localStorage.getItem("smartcalc_admin_users_v1") || "{}");
+      const users = Object.values(usersMap);
+      const events = JSON.parse(localStorage.getItem("smartcalc_admin_events_v1") || "[]");
+      const calcEvents = events.filter(e => e.type === "calculator_use");
+      const totalPi = calcEvents.reduce((acc, item) => acc + Number(item.amount || 0), 0);
+
+      return {
+        stats: {
+          registeredUsers: users.length,
+          totalCalcUses: calcEvents.length,
+          totalPiCollected: Number(totalPi.toFixed(7)),
+          complaintsCount: events.filter(e => e.type === "complaint").length
+        },
+        users,
+        events
+      };
+    }
+
+    function renderSnapshot(data) {
+      latestSnapshot = data;
+      const s = data.stats || {};
+      document.getElementById("kpiUsers").textContent = s.registeredUsers ?? 0;
+      document.getElementById("kpiCalcUses").textContent = s.totalCalcUses ?? 0;
+      document.getElementById("kpiPiTotal").textContent = (s.totalPiCollected ?? 0) + " π";
+      document.getElementById("kpiComplaints").textContent = s.complaintsCount ?? 0;
+
+      const usersBody = document.getElementById("usersTableBody");
+      if (!data.users || !data.users.length) {
+        usersBody.innerHTML = `<tr><td colspan="6">لا يوجد مستخدمون مسجلون بعد</td></tr>`;
+      } else {
+        usersBody.innerHTML = data.users.map(u => `
+          <tr>
+            <td><strong>${u.username}</strong></td>
+            <td>${u.loginsCount || 1}</td>
+            <td>${u.calcUsesCount || 0}</td>
+            <td>${u.totalPiPaid || 0} π</td>
+            <td>${u.device || "-"}</td>
+            <td>${new Date(u.lastSeen).toLocaleString("ar-EG")}</td>
+          </tr>
+        `).join("");
+      }
+
+      const eventsBody = document.getElementById("eventsTableBody");
+      if (!data.events || !data.events.length) {
+        eventsBody.innerHTML = `<tr><td colspan="5">لا توجد أحداث مسجلة بعد</td></tr>`;
+      } else {
+        eventsBody.innerHTML = data.events.slice(0, 120).map(ev => {
+          const detail = ev.calculator
+            ? `${ev.calculator}${ev.discountApplied ? " (خصم 30%)" : ""}`
+            : (ev.ticketId ? `تذكرة: ${ev.ticketId} (${ev.type || ""})` : (ev.type || "-"));
+          const val = ev.amount != null ? `${ev.amount} π` : (ev.pointsEarned ? `+${ev.pointsEarned} نقطة` : "-");
+          return `
+            <tr>
+              <td><span class="badge">${ev.type}</span></td>
+              <td>${ev.user || "زائر"}</td>
+              <td>${detail}</td>
+              <td>${val}</td>
+              <td>${new Date(ev.timestamp).toLocaleString("ar-EG")}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
+    async function loadDashboard() {
+      savePrefs();
+      const mode = document.getElementById("dataSourceMode").value;
+      const baseUrl = document.getElementById("serverBaseUrl").value.trim().replace(/\/$/, "");
+      const key = document.getElementById("adminKeyInput").value.trim();
+      const statusEl = document.getElementById("syncStatus");
+
+      if (mode === "local") {
+        renderSnapshot(buildLocalSnapshot());
+        statusEl.textContent = "تم عرض البيانات المحلية المحفوظة في المتصفح.";
+        return;
+      }
+
+      if (!key) {
+        statusEl.textContent = "يرجى إدخال مفتاح الأدمن السري أولًا للمزامنة عن بُعد.";
+        return;
+      }
+
+      try {
+        statusEl.textContent = "جاري جلب البيانات من السيرفر عن بُعد...";
+        const res = await fetch(`${baseUrl}/api/admin/overview`, {
+          headers: { "x-admin-key": key }
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) {
+          throw new Error(json.error || "مفتاح الأدمن غير صحيح");
+        }
+        renderSnapshot(json);
+        statusEl.textContent = "تم التحديث بنجاح من السيرفر عن بُعد في " + new Date().toLocaleTimeString("ar-EG");
+      } catch (err) {
+        statusEl.textContent = "تعذر الاتصال بالسيرفر (" + err.message + ") — تم عرض السجل المحلي المتاح.";
+        renderSnapshot(buildLocalSnapshot());
+      }
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(latestSnapshot, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `smartcalc-admin-${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      restorePrefs();
+      renderSnapshot(buildLocalSnapshot());
+    });
+  </script>
+</body>
+</html>
