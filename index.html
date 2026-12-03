@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SmartCalc Hub | منصة الحاسبات الذكية</title>
-  <meta name="description" content="منصة SmartCalc Hub تضم أفضل الحاسبات الإلكترونية والمالية والصحية وحاسبات Pi للرواد مع عروض AliExpress الحصرية.">
+  <meta name="description" content="منصة SmartCalc Hub تضم أفضل الحاسبات الإلكترونية والمالية والصحية وحاسبات Pi للرواد مع نظام نقاط ومكافآت وإحالة وعروض AliExpress.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
@@ -108,7 +108,7 @@
     .menu {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
 
     .menu a {
@@ -379,7 +379,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      max-width: 700px;
+      max-width: 720px;
       margin-left: auto;
       margin-right: auto;
     }
@@ -425,7 +425,7 @@
     .trust-badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       font-weight: 700;
       color: var(--text-main);
     }
@@ -437,6 +437,208 @@
       background: #f1f5f9;
       padding: 5px 12px;
       border-radius: 999px;
+    }
+
+    /* =====================
+       REWARDS & REFERRAL SECTION
+    ===================== */
+    .rewards-section {
+      max-width: 1260px;
+      margin: 28px auto 0;
+      padding: 0 5%;
+    }
+
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .reward-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .reward-card h3 {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reward-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .points-summary-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .points-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .points-box strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .points-box span {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .month-progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .month-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .month-progress-track {
+      width: 100%;
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .month-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #22c55e);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .claim-daily-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.22s ease;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
+    }
+
+    .claim-daily-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.35);
+    }
+
+    .claim-daily-btn:disabled {
+      background: #cbd5e1;
+      color: #475569;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .discount-status-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .discount-status-banner.unlocked {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+
+    .ref-link-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .ref-link-box input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .copy-ref-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .copy-ref-btn:hover {
+      background: #1e40af;
+    }
+
+    .sim-ref-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px dashed #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .sim-ref-btn:hover {
+      background: #dbeafe;
+    }
+
+    .reward-msg {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #059669;
+      min-height: 18px;
     }
 
     /* =====================
@@ -642,6 +844,15 @@
       font-family: 'Inter', sans-serif;
       font-weight: 800;
       letter-spacing: 0.3px;
+    }
+
+    .discount-tag {
+      background: #22c55e;
+      color: #052e16;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
     }
 
     .pi-green-symbol {
@@ -1263,7 +1474,7 @@
       font-size: 13px;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 920px) {
       .menu {
         display: none;
       }
@@ -1301,9 +1512,9 @@
 
     <div class="menu">
       <a href="index.html">الرئيسية</a>
+      <a href="#rewards-hub">النقاط والإحالة</a>
       <a href="#calculators">الحاسبات</a>
       <a href="#what-if-lab">مختبر القرارات</a>
-      <a href="blog.html">المقالات</a>
       <a href="#contact">اتصل بنا</a>
     </div>
 
@@ -1324,13 +1535,13 @@
     <div class="hero-inner">
       <div class="hero-pill">
         <span class="dot"></span>
-        <span>منصة الحاسبات الذكية للرواد والمجتمع مع شبكة Pi</span>
+        <span>منصة الحاسبات الذكية • نقاط يومية لمدة شهر + خصم 30%</span>
       </div>
 
-      <h1>حاسبات ذكية وقرارات فورية، <span>في مكان واحد</span></h1>
+      <h1>حاسبات ذكية ومكافآت يومية، <span>في مكان واحد</span></h1>
 
       <p>
-        أدوات حسابية عالية الدقة للمال، الصحة، الهندسة، واقتصاد Pi للرواد، مدعومة بمحاكي سيناريوهات ومشاركة فورية للنتائج.
+        اجمع النقاط بدخولك اليومي لمدة 30 يومًا وادعُ أصدقاءك عبر رابط الإحالة لتحصل على خصم 30% عند استخدام الحاسبات عبر شبكة Pi.
       </p>
 
       <div class="hero-search-wrap">
@@ -1342,8 +1553,8 @@
         <button type="button" id="piLoginBtn" class="pi-login-btn" onclick="loginWithPi()">
           الدخول إلى Pi
         </button>
+        <a href="#rewards-hub" class="hero-btn">🎁 نقاطي وخصم 30%</a>
         <a href="#calculators" class="hero-btn">استكشف الحاسبات</a>
-        <a href="#what-if-lab" class="hero-btn">⚡ مختبر ماذا لو؟</a>
         <button type="button" class="hero-support-btn" onclick="openSupportModal()">
           🎧 خدمة العملاء والشكاوى
         </button>
@@ -1353,16 +1564,16 @@
 
       <div class="hero-stats">
         <div class="stat-item">
-          <strong>+23</strong>
-          <span>حاسبة وقرار ذكي</span>
+          <strong>30% خصم</strong>
+          <span>بعد إتمام 30 يوم دخول</span>
         </div>
         <div class="stat-item">
           <strong>0.000002 <span style="color:#4ade80;">π</span></strong>
-          <span>رسوم وصول رمزية</span>
+          <span>السعر الأساسي للحاسبة</span>
         </div>
         <div class="stat-item">
-          <strong>100%</strong>
-          <span>شفافية وسرعة فورية</span>
+          <strong>+23</strong>
+          <span>حاسبة وقرار ذكي</span>
         </div>
       </div>
     </div>
@@ -1372,22 +1583,105 @@
   <div class="trust-strip">
     <div class="trust-strip-inner">
       <div class="trust-badges">
-        <span>✅ معادلات واضحة ومعلنة</span>
-        <span>⚡ محاكي سيناريوهات (What-If)</span>
-        <span>🗂️ حفظ تلقائي لسجل حساباتك</span>
+        <span>🗓️ مكافأة دخول يومي لمدة 30 يومًا</span>
+        <span>🎉 خصم 30% تلقائي على الحاسبات</span>
+        <span>🔗 نظام إحالة ومشاركة فوري</span>
       </div>
       <div>
-        دفع رمزي <strong>0.000002 <span style="color:#16a34a;">π</span></strong> مع متابعة فورية عبر <a href="javascript:void(0)" onclick="openSupportModal()" style="color:#2563eb;font-weight:800;">خدمة العملاء</a>.
+        السعر الأساسي <strong>0.000002 <span style="color:#16a34a;">π</span></strong> ويصبح <strong>0.0000014 <span style="color:#16a34a;">π</span></strong> بعد تفعيل خصم 30%.
       </div>
     </div>
   </div>
+
+  <!-- DAILY POINTS, 30-DAY REWARD & REFERRAL SECTION -->
+  <section id="rewards-hub" class="rewards-section">
+    <div class="rewards-grid">
+
+      <!-- Daily Check-in & 30-Day 30% Discount Card -->
+      <div class="reward-card">
+        <div>
+          <h3>🗓️ النقاط والمكافآت اليومية (رحلة 30 يومًا)</h3>
+          <p class="reward-sub">سجّل دخولك يوميًا لمدة 30 يومًا لجمع النقاط وفتح خصم 30% عند استخدام الحاسبات.</p>
+
+          <div class="points-summary-row">
+            <div class="points-box">
+              <strong id="totalPointsVal">0</strong>
+              <span>إجمالي النقاط</span>
+            </div>
+            <div class="points-box">
+              <strong id="streakDaysVal">0 / 30</strong>
+              <span>أيام الدخول</span>
+            </div>
+            <div class="points-box">
+              <strong id="discountBadgeVal" style="color:#ea580c;">0%</strong>
+              <span>الخصم الحالي</span>
+            </div>
+          </div>
+
+          <div class="month-progress-wrap">
+            <div class="month-progress-label">
+              <span>تقدم مكافأة الشهر (30 يومًا)</span>
+              <span id="monthProgressPct">0%</span>
+            </div>
+            <div class="month-progress-track">
+              <div id="monthProgressFill" class="month-progress-fill"></div>
+            </div>
+          </div>
+
+          <button type="button" id="claimDailyBtn" class="claim-daily-btn" onclick="claimDailyCheckin()">
+            🎁 استلام نقاط الدخول اليومي (+10 نقاط)
+          </button>
+
+          <div id="discountBanner" class="discount-status-banner">
+            🔒 أكمل 30 يومًا من الدخول اليومي لفتح خصم 30% على جميع الحاسبات.
+          </div>
+          <div id="checkinMsg" class="reward-msg"></div>
+        </div>
+      </div>
+
+      <!-- Referral System Card -->
+      <div class="reward-card">
+        <div>
+          <h3>🔗 نظام الإحالة ودعوة الأصدقاء</h3>
+          <p class="reward-sub">شارك رابط الإحالة الخاص بك؛ تحصل على +25 نقطة عن كل إحالة ناجحة وتساعد أصدقاءك على بدء رحلة النقاط والخصومات.</p>
+
+          <div class="points-summary-row">
+            <div class="points-box">
+              <strong id="referralCountVal">0</strong>
+              <span>عدد الإحالات</span>
+            </div>
+            <div class="points-box">
+              <strong id="referralPointsVal">0</strong>
+              <span>نقاط الإحالة</span>
+            </div>
+            <div class="points-box">
+              <strong id="activeRefCodeVal">-</strong>
+              <span>كودك الخاص</span>
+            </div>
+          </div>
+
+          <div class="ref-link-box">
+            <input id="referralLinkInput" type="text" readonly value="">
+            <button type="button" class="copy-ref-btn" onclick="copyReferralLink()">نسخ الرابط</button>
+          </div>
+
+          <button type="button" class="sim-ref-btn" onclick="simulateReferralVisit()">
+            ➕ تسجيل زيارة إحالة تجريبية (+25 نقطة)
+          </button>
+
+          <div id="referralMsg" class="reward-msg"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
 
   <!-- CALCULATORS SECTION -->
   <section id="calculators" class="calc-section">
     <div class="section-header">
       <span class="section-tag">الأدوات الذكية</span>
       <h2>استكشف جميع الحاسبات</h2>
-      <p>حاسبات متكاملة للرواد والمستخدمين مع الدفع المباشر عبر شبكة Pi</p>
+      <p>حاسبات متكاملة للرواد والمستخدمين مع الدفع المباشر عبر شبكة Pi وتطبيق خصم 30% عند الاستحقاق</p>
     </div>
 
     <div class="filter-tabs">
@@ -1979,7 +2273,7 @@
             <option value="مشكلة في الدفع عبر Pi">مشكلة في الدفع عبر Pi</option>
             <option value="عطل أو خطأ في حاسبة">عطل أو خطأ في حاسبة</option>
             <option value="مشكلة في تسجيل الدخول">مشكلة في تسجيل الدخول</option>
-            <option value="اقتراح أو استفسار عام">اقتراح أو استفسار عام</option>
+            <option value="استفسار عن النقاط والخصم">استفسار عن النقاط والخصم</option>
           </select>
         </div>
 
@@ -2009,15 +2303,15 @@
     <div class="footer-grid">
       <div>
         <h2>SmartCalc Hub</h2>
-        <p>منصة إلكترونية عصرية تضم أفضل الحاسبات المالية والصحية والرياضية وحاسبات الرواد مع الدفع عبر Pi Network.</p>
+        <p>منصة إلكترونية عصرية تضم أفضل الحاسبات المالية والصحية والرياضية وحاسبات الرواد مع نظام نقاط وإحالة وخصم 30% عبر Pi Network.</p>
       </div>
 
       <div>
         <h3>روابط سريعة</h3>
         <p><a href="index.html">الرئيسية</a></p>
+        <p><a href="#rewards-hub">النقاط والإحالة</a></p>
         <p><a href="#calculators">الحاسبات</a></p>
         <p><a href="#what-if-lab">مختبر القرارات</a></p>
-        <p><a href="blog.html">المقالات</a></p>
       </div>
 
       <div>
@@ -2043,7 +2337,227 @@
 
   <!-- JAVASCRIPT -->
   <script>
+    // =====================
+    // نظام النقاط، الدخول اليومي (30 يومًا)، الإحالة وخصم 30%
+    // =====================
+    const REWARD_STORAGE_KEY = "smartcalc_rewards_v1";
+    const BASE_CALC_AMOUNT = 0.000002;
+    const DISCOUNT_RATE = 0.30; // 30% خصم بعد 30 يوم دخول
+    const MONTHLY_TARGET_DAYS = 30;
+    const DAILY_CHECKIN_POINTS = 10;
+    const REFERRAL_BONUS_POINTS = 25;
+
+    function getTodayKey() {
+      const now = new Date();
+      return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    }
+
+    function generateRefCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "SC-";
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    function loadRewardsState() {
+      const fallback = {
+        points: 0,
+        checkinDays: 0,
+        lastCheckinDate: null,
+        refCode: generateRefCode(),
+        referralsCount: 0,
+        referralPoints: 0,
+        referredBy: null
+      };
+      try {
+        const raw = localStorage.getItem(REWARD_STORAGE_KEY);
+        if (!raw) return fallback;
+        return { ...fallback, ...JSON.parse(raw) };
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let rewardsState = loadRewardsState();
+
+    function saveRewardsState() {
+      try {
+        localStorage.setItem(REWARD_STORAGE_KEY, JSON.stringify(rewardsState));
+      } catch (e) {
+        console.warn("Rewards storage unavailable:", e);
+      }
+    }
+
+    function isThirtyDayDiscountUnlocked() {
+      return rewardsState.checkinDays >= MONTHLY_TARGET_DAYS;
+    }
+
+    function getCurrentCalcAmount() {
+      if (isThirtyDayDiscountUnlocked()) {
+        return Number((BASE_CALC_AMOUNT * (1 - DISCOUNT_RATE)).toFixed(7)); // 0.0000014
+      }
+      return BASE_CALC_AMOUNT; // 0.000002
+    }
+
+    function refreshCalculatorButtonsPricing() {
+      const unlocked = isThirtyDayDiscountUnlocked();
+      const amount = getCurrentCalcAmount();
+      const buttons = document.querySelectorAll(".calc-pay-btn");
+
+      buttons.forEach(btn => {
+        if (unlocked) {
+          btn.innerHTML = `<span>دفع</span> <span class="pi-amount">${amount}</span> <span class="pi-green-symbol">π</span> <span class="discount-tag">-30%</span>`;
+        } else {
+          btn.innerHTML = `<span>دفع</span> <span class="pi-amount">${BASE_CALC_AMOUNT}</span> <span class="pi-green-symbol">π</span>`;
+        }
+      });
+    }
+
+    function renderRewardsUI() {
+      const totalPointsEl = document.getElementById("totalPointsVal");
+      const streakDaysEl = document.getElementById("streakDaysVal");
+      const discountBadgeEl = document.getElementById("discountBadgeVal");
+      const progressPctEl = document.getElementById("monthProgressPct");
+      const progressFillEl = document.getElementById("monthProgressFill");
+      const claimBtn = document.getElementById("claimDailyBtn");
+      const discountBanner = document.getElementById("discountBanner");
+      const refCountEl = document.getElementById("referralCountVal");
+      const refPointsEl = document.getElementById("referralPointsVal");
+      const refCodeEl = document.getElementById("activeRefCodeVal");
+      const refLinkInput = document.getElementById("referralLinkInput");
+
+      const cappedDays = Math.min(rewardsState.checkinDays, MONTHLY_TARGET_DAYS);
+      const pct = Math.round((cappedDays / MONTHLY_TARGET_DAYS) * 100);
+      const unlocked = isThirtyDayDiscountUnlocked();
+      const todayKey = getTodayKey();
+      const alreadyClaimedToday = rewardsState.lastCheckinDate === todayKey;
+
+      if (totalPointsEl) totalPointsEl.textContent = rewardsState.points;
+      if (streakDaysEl) streakDaysEl.textContent = `${cappedDays} / ${MONTHLY_TARGET_DAYS}`;
+      if (discountBadgeEl) {
+        discountBadgeEl.textContent = unlocked ? "30%" : "0%";
+        discountBadgeEl.style.color = unlocked ? "#16a34a" : "#ea580c";
+      }
+      if (progressPctEl) progressPctEl.textContent = `${pct}%`;
+      if (progressFillEl) progressFillEl.style.width = `${pct}%`;
+
+      if (claimBtn) {
+        if (alreadyClaimedToday) {
+          claimBtn.disabled = true;
+          claimBtn.textContent = "✅ تم استلام نقاط اليوم — عد غدًا";
+        } else {
+          claimBtn.disabled = false;
+          claimBtn.textContent = `🎁 استلام نقاط الدخول اليومي (+${DAILY_CHECKIN_POINTS} نقاط)`;
+        }
+      }
+
+      if (discountBanner) {
+        if (unlocked) {
+          discountBanner.classList.add("unlocked");
+          discountBanner.textContent = "🎉 مبروك! أكملت 30 يومًا وتم تفعيل خصم 30% تلقائيًا على جميع الحاسبات (السعر: 0.0000014 π).";
+        } else {
+          const remaining = MONTHLY_TARGET_DAYS - cappedDays;
+          discountBanner.classList.remove("unlocked");
+          discountBanner.textContent = `🔒 متبقي ${remaining} يوم دخول لإتمام الشهر وفتح خصم 30% على الحاسبات.`;
+        }
+      }
+
+      if (refCountEl) refCountEl.textContent = rewardsState.referralsCount;
+      if (refPointsEl) refPointsEl.textContent = rewardsState.referralPoints;
+      if (refCodeEl) refCodeEl.textContent = rewardsState.refCode;
+
+      if (refLinkInput) {
+        const baseUrl = window.location.origin && window.location.origin !== "null"
+          ? window.location.origin + window.location.pathname
+          : "https://smartcalc.hub/index.html";
+        refLinkInput.value = `${baseUrl}?ref=${encodeURIComponent(rewardsState.refCode)}`;
+      }
+
+      refreshCalculatorButtonsPricing();
+    }
+
+    function claimDailyCheckin() {
+      const msgEl = document.getElementById("checkinMsg");
+      const todayKey = getTodayKey();
+
+      if (rewardsState.lastCheckinDate === todayKey) {
+        if (msgEl) msgEl.textContent = "لقد استلمت مكافأة الدخول اليومي بالفعل اليوم.";
+        return;
+      }
+
+      rewardsState.lastCheckinDate = todayKey;
+      rewardsState.points += DAILY_CHECKIN_POINTS;
+      if (rewardsState.checkinDays < MONTHLY_TARGET_DAYS) {
+        rewardsState.checkinDays += 1;
+      }
+
+      saveRewardsState();
+      renderRewardsUI();
+
+      if (msgEl) {
+        if (isThirtyDayDiscountUnlocked()) {
+          msgEl.textContent = `تمت إضافة +${DAILY_CHECKIN_POINTS} نقاط واكتملت 30 يومًا! خصم 30% مفعّل الآن.`;
+        } else {
+          msgEl.textContent = `تمت إضافة +${DAILY_CHECKIN_POINTS} نقاط بنجاح (${rewardsState.checkinDays}/${MONTHLY_TARGET_DAYS} يوم).`;
+        }
+      }
+    }
+
+    function addReferralCredit(sourceLabel = "إحالة جديدة") {
+      const msgEl = document.getElementById("referralMsg");
+      rewardsState.referralsCount += 1;
+      rewardsState.referralPoints += REFERRAL_BONUS_POINTS;
+      rewardsState.points += REFERRAL_BONUS_POINTS;
+      saveRewardsState();
+      renderRewardsUI();
+
+      if (msgEl) {
+        msgEl.textContent = `🎉 تم احتساب ${sourceLabel} وإضافة +${REFERRAL_BONUS_POINTS} نقطة إلى رصيدك!`;
+      }
+    }
+
+    function simulateReferralVisit() {
+      addReferralCredit("زيارة إحالة تجريبية");
+    }
+
+    async function copyReferralLink() {
+      const input = document.getElementById("referralLinkInput");
+      const msgEl = document.getElementById("referralMsg");
+      if (!input) return;
+
+      try {
+        await navigator.clipboard.writeText(input.value);
+        if (msgEl) msgEl.textContent = "تم نسخ رابط الإحالة الخاص بك بنجاح!";
+      } catch (e) {
+        input.select();
+        document.execCommand("copy");
+        if (msgEl) msgEl.textContent = "تم تحديد ونسخ رابط الإحالة.";
+      }
+    }
+
+    function handleIncomingReferralParam() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const refParam = params.get("ref");
+        if (refParam && refParam !== rewardsState.refCode && !rewardsState.referredBy) {
+          rewardsState.referredBy = refParam;
+          rewardsState.points += 15;
+          saveRewardsState();
+          const msgEl = document.getElementById("referralMsg");
+          if (msgEl) {
+            msgEl.textContent = `تم تفعيل كود الإحالة (${refParam}) ومنحك +15 نقطة ترحيبية!`;
+          }
+        }
+      } catch (e) {
+        // ignore URL parse errors
+      }
+    }
+
+    // =====================
     // البحث والتصفية حسب الفئة
+    // =====================
     const searchInput = document.getElementById("searchInput");
     const cards = document.querySelectorAll(".calc-card");
     const filterBtns = document.querySelectorAll(".filter-btn");
@@ -2075,7 +2589,9 @@
       });
     });
 
+    // =====================
     // محاكي السيناريوهات (What-If) + القوالب الجاهزة + بطاقة المشاركة + السجل
+    // =====================
     function getSimSummary() {
       const cost = Number(document.getElementById("simCost")?.value || 12);
       const margin = Number(document.getElementById("simMargin")?.value || 25);
@@ -2183,7 +2699,9 @@
       }
     }
 
+    // =====================
     // نافذة خدمة العملاء والشكاوى
+    // =====================
     function openSupportModal(prefillRef = "") {
       const modal = document.getElementById("supportModal");
       const refInput = document.getElementById("complaintRef");
@@ -2248,9 +2766,10 @@
       document.getElementById("complaintDetails").value = "";
     }
 
+    // =====================
     // Pi SDK Authentication & Payment Integration
+    // =====================
     let currentUser = null;
-    const CALC_PAYMENT_AMOUNT = 0.000002;
 
     function initPiSdk() {
       if (!window.Pi) return;
@@ -2306,6 +2825,9 @@
         return;
       }
 
+      const finalAmount = getCurrentCalcAmount();
+      const discountApplied = isThirtyDayDiscountUnlocked();
+
       try {
         if (btn) btn.disabled = true;
         updateMsg("جاري التحقق من الحساب...");
@@ -2317,16 +2839,17 @@
           setPiUserStatus("تم الدخول إلى Pi بحساب: @" + username);
         }
 
-        updateMsg("جاري فتح نافذة الدفع (0.000002 π)...");
+        updateMsg(`جاري فتح نافذة الدفع (${finalAmount} π${discountApplied ? " - خصم 30%" : ""})...`);
 
         window.Pi.createPayment(
           {
-            amount: CALC_PAYMENT_AMOUNT,
-            memo: "دفع " + calcName + " (0.000002 Pi)",
+            amount: finalAmount,
+            memo: `دفع ${calcName} (${finalAmount} Pi${discountApplied ? " - 30% OFF" : ""})`,
             metadata: {
               calculator: calcName,
               page: calcPage,
-              amount: CALC_PAYMENT_AMOUNT
+              amount: finalAmount,
+              discount30Applied: discountApplied
             }
           },
           {
@@ -2334,7 +2857,7 @@
               updateMsg("بانتظار الاعتماد... (" + paymentId + ")");
             },
             onReadyForServerCompletion: function (paymentId, txid) {
-              updateMsg("تم الدفع (0.000002 π). جاري فتح الحاسبة...");
+              updateMsg(`تم الدفع (${finalAmount} π). جاري فتح الحاسبة...`);
               if (btn) btn.disabled = false;
               if (calcPage) {
                 window.location.href = calcPage;
@@ -2358,6 +2881,8 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       initPiSdk();
+      handleIncomingReferralParam();
+      renderRewardsUI();
       updateSimulator();
       renderVault();
     });
