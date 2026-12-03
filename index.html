@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SmartCalc Hub | منصة الحاسبات الذكية</title>
-  <meta name="description" content="منصة SmartCalc Hub تضم أفضل الحاسبات الإلكترونية والمالية والصحية مع عروض AliExpress الحصرية.">
+  <meta name="description" content="منصة SmartCalc Hub تضم أفضل الحاسبات الإلكترونية والمالية والصحية وحاسبات Pi للرواد مع عروض AliExpress الحصرية.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
@@ -25,7 +25,6 @@
       --pi-green: #22c55e;
       --pi-green-bright: #4ade80;
       --support-amber: #f59e0b;
-      --support-amber-dark: #d97706;
       --text-main: #0f172a;
       --text-muted: #475569;
       --text-light: #94a3b8;
@@ -109,13 +108,13 @@
     .menu {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
     }
 
     .menu a {
       color: #cbd5e1;
       font-weight: 600;
-      font-size: 15px;
+      font-size: 14px;
       transition: 0.25s ease;
       position: relative;
     }
@@ -191,7 +190,7 @@
     ===================== */
     .hero {
       position: relative;
-      padding: 85px 5% 95px;
+      padding: 80px 5% 85px;
       background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.28), transparent 45%),
                   radial-gradient(circle at 80% 30%, rgba(107, 63, 160, 0.26), transparent 45%),
                   linear-gradient(180deg, #090d16 0%, #0f172a 100%);
@@ -213,7 +212,7 @@
     .hero-inner {
       position: relative;
       z-index: 2;
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
     }
 
@@ -228,7 +227,7 @@
       color: #7dd3fc;
       font-size: 13px;
       font-weight: 700;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .hero-pill .dot {
@@ -240,10 +239,10 @@
     }
 
     .hero h1 {
-      font-size: clamp(32px, 5vw, 54px);
+      font-size: clamp(32px, 5vw, 52px);
       font-weight: 900;
       line-height: 1.25;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       letter-spacing: -0.5px;
     }
 
@@ -254,22 +253,21 @@
     }
 
     .hero p {
-      font-size: clamp(16px, 2vw, 19px);
+      font-size: clamp(16px, 2vw, 18px);
       color: #cbd5e1;
-      max-width: 720px;
-      margin: 0 auto 32px;
+      max-width: 740px;
+      margin: 0 auto 28px;
     }
 
-    /* Integrated Hero Search */
     .hero-search-wrap {
       max-width: 680px;
-      margin: 0 auto 28px;
+      margin: 0 auto 26px;
       position: relative;
     }
 
     .hero-search-wrap input {
       width: 100%;
-      padding: 18px 54px 18px 24px;
+      padding: 17px 54px 17px 24px;
       border-radius: 16px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.08);
@@ -306,11 +304,11 @@
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
 
     .pi-login-btn {
-      padding: 14px 30px;
+      padding: 13px 28px;
       background: linear-gradient(135deg, #6b3fa0, #4f46e5);
       color: #ffffff;
       border-radius: 12px;
@@ -333,7 +331,7 @@
     }
 
     .hero-btn {
-      padding: 14px 30px;
+      padding: 13px 26px;
       background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -349,7 +347,7 @@
     }
 
     .hero-support-btn {
-      padding: 14px 26px;
+      padding: 13px 24px;
       background: linear-gradient(135deg, #f59e0b, #ea580c);
       color: #ffffff;
       border: none;
@@ -367,7 +365,7 @@
     }
 
     .pi-user-bar {
-      margin-top: 16px;
+      margin-top: 14px;
       font-size: 14px;
       font-weight: 600;
       color: #86efac;
@@ -375,13 +373,13 @@
     }
 
     .hero-stats {
-      margin-top: 46px;
-      padding-top: 28px;
+      margin-top: 40px;
+      padding-top: 24px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      max-width: 680px;
+      max-width: 700px;
       margin-left: auto;
       margin-right: auto;
     }
@@ -399,12 +397,55 @@
     }
 
     /* =====================
+       TRUST & TRANSPARENCY BAR
+    ===================== */
+    .trust-strip {
+      max-width: 1260px;
+      margin: -24px auto 12px;
+      padding: 0 5%;
+      position: relative;
+      z-index: 5;
+    }
+
+    .trust-strip-inner {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .trust-badges span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f1f5f9;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* =====================
        CALCULATORS SECTION
     ===================== */
     .calc-section {
       max-width: 1260px;
       margin: 0 auto;
-      padding: 64px 5% 40px;
+      padding: 56px 5% 32px;
     }
 
     .section-header {
@@ -412,7 +453,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
     .section-tag {
@@ -435,7 +476,7 @@
     .section-header p {
       color: var(--text-muted);
       font-size: 16px;
-      max-width: 600px;
+      max-width: 640px;
     }
 
     /* Category Filter Tabs */
@@ -444,11 +485,11 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 34px;
+      margin-bottom: 32px;
     }
 
     .filter-btn {
-      padding: 9px 20px;
+      padding: 9px 18px;
       border-radius: 999px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
@@ -504,6 +545,11 @@
       transition: 0.25s ease;
     }
 
+    .calc-card.pioneer-special::before {
+      background: linear-gradient(90deg, #6b3fa0, #22c55e);
+      opacity: 1;
+    }
+
     .calc-card:hover {
       transform: translateY(-6px);
       box-shadow: var(--shadow-lg);
@@ -544,6 +590,11 @@
       border-radius: 999px;
     }
 
+    .card-badge.pi-badge {
+      background: rgba(34, 197, 94, 0.12);
+      color: #15803d;
+    }
+
     .calc-card h3 {
       font-size: 19px;
       font-weight: 800;
@@ -558,7 +609,6 @@
       line-height: 1.55;
     }
 
-    /* Modern Payment CTA Button with Green Pi Symbol */
     .calc-pay-btn {
       width: 100%;
       padding: 12px 16px;
@@ -617,12 +667,187 @@
     }
 
     /* =====================
+       INTERACTIVE LAB & VAULT SECTION
+    ===================== */
+    .lab-section {
+      max-width: 1260px;
+      margin: 28px auto 0;
+      padding: 0 5%;
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .lab-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lab-card h3 {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lab-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .preset-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .preset-chip:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .slider-group {
+      margin-bottom: 14px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .sim-result-box {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .sim-kpi {
+      font-size: 24px;
+      font-weight: 900;
+      color: #4ade80;
+      margin-bottom: 4px;
+    }
+
+    .sim-explain {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .formula-box {
+      font-size: 12px;
+      color: #93c5fd;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .lab-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lab-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .lab-btn-primary {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    .lab-btn-primary:hover {
+      background: #4ade80;
+    }
+
+    .lab-btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .lab-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .vault-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .vault-item {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .vault-item strong {
+      display: block;
+      color: var(--text-main);
+    }
+
+    .vault-item span {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* =====================
        PROMO BANNER SLIDER
     ===================== */
     .banner-slider {
       max-width: 1260px;
       width: 90%;
-      margin: 35px auto;
+      margin: 40px auto;
       overflow: hidden;
       border-radius: 22px;
       box-shadow: var(--shadow-md);
@@ -1077,6 +1302,7 @@
     <div class="menu">
       <a href="index.html">الرئيسية</a>
       <a href="#calculators">الحاسبات</a>
+      <a href="#what-if-lab">مختبر القرارات</a>
       <a href="blog.html">المقالات</a>
       <a href="#contact">اتصل بنا</a>
     </div>
@@ -1098,18 +1324,18 @@
     <div class="hero-inner">
       <div class="hero-pill">
         <span class="dot"></span>
-        <span>منصة الحاسبات الذكية المتكاملة مع شبكة Pi</span>
+        <span>منصة الحاسبات الذكية للرواد والمجتمع مع شبكة Pi</span>
       </div>
 
-      <h1>جميع الحاسبات التي تحتاجها، <span>في مكان واحد</span></h1>
+      <h1>حاسبات ذكية وقرارات فورية، <span>في مكان واحد</span></h1>
 
       <p>
-        أدوات حسابية فائقة الدقة للمال، الصحة، الهندسة، والرياضيات بتجربة استخدام فورية ومدعومة بالدفع عبر Pi Network.
+        أدوات حسابية عالية الدقة للمال، الصحة، الهندسة، واقتصاد Pi للرواد، مدعومة بمحاكي سيناريوهات ومشاركة فورية للنتائج.
       </p>
 
       <div class="hero-search-wrap">
         <span class="hero-search-icon">🔍</span>
-        <input id="searchInput" type="text" placeholder="ابحث عن حاسبة (مثال: النسبة المئوية، BMI، العملات، القروض...)">
+        <input id="searchInput" type="text" placeholder="ابحث عن حاسبة (مثال: جدوى Pi، النسبة المئوية، BMI، العملات...)">
       </div>
 
       <div class="hero-actions">
@@ -1117,6 +1343,7 @@
           الدخول إلى Pi
         </button>
         <a href="#calculators" class="hero-btn">استكشف الحاسبات</a>
+        <a href="#what-if-lab" class="hero-btn">⚡ مختبر ماذا لو؟</a>
         <button type="button" class="hero-support-btn" onclick="openSupportModal()">
           🎧 خدمة العملاء والشكاوى
         </button>
@@ -1126,8 +1353,8 @@
 
       <div class="hero-stats">
         <div class="stat-item">
-          <strong>+20</strong>
-          <span>حاسبة متخصصة</span>
+          <strong>+23</strong>
+          <span>حاسبة وقرار ذكي</span>
         </div>
         <div class="stat-item">
           <strong>0.000002 <span style="color:#4ade80;">π</span></strong>
@@ -1135,22 +1362,37 @@
         </div>
         <div class="stat-item">
           <strong>100%</strong>
-          <span>دقة وسرعة فورية</span>
+          <span>شفافية وسرعة فورية</span>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- TRUST & TRANSPARENCY STRIP -->
+  <div class="trust-strip">
+    <div class="trust-strip-inner">
+      <div class="trust-badges">
+        <span>✅ معادلات واضحة ومعلنة</span>
+        <span>⚡ محاكي سيناريوهات (What-If)</span>
+        <span>🗂️ حفظ تلقائي لسجل حساباتك</span>
+      </div>
+      <div>
+        دفع رمزي <strong>0.000002 <span style="color:#16a34a;">π</span></strong> مع متابعة فورية عبر <a href="javascript:void(0)" onclick="openSupportModal()" style="color:#2563eb;font-weight:800;">خدمة العملاء</a>.
+      </div>
+    </div>
+  </div>
 
   <!-- CALCULATORS SECTION -->
   <section id="calculators" class="calc-section">
     <div class="section-header">
       <span class="section-tag">الأدوات الذكية</span>
       <h2>استكشف جميع الحاسبات</h2>
-      <p>اختر الحاسبة المناسبة لاحتياجك وابدأ الاستخدام مباشرة عبر شبكة Pi</p>
+      <p>حاسبات متكاملة للرواد والمستخدمين مع الدفع المباشر عبر شبكة Pi</p>
     </div>
 
     <div class="filter-tabs">
-      <button type="button" class="filter-btn active" data-filter="all">الكل (20)</button>
+      <button type="button" class="filter-btn active" data-filter="all">الكل (23)</button>
+      <button type="button" class="filter-btn" data-filter="pioneer">رواد واقتصاد Pi</button>
       <button type="button" class="filter-btn" data-filter="finance">مالية وعملات</button>
       <button type="button" class="filter-btn" data-filter="health">الصحة واللياقة</button>
       <button type="button" class="filter-btn" data-filter="math">رياضيات وهندسة</button>
@@ -1159,6 +1401,59 @@
 
     <div class="calculator-grid">
 
+      <!-- حاسبات رواد Pi الجديدة -->
+      <div class="calc-card pioneer-special" data-category="pioneer">
+        <div>
+          <div class="card-top">
+            <div class="icon">🚀</div>
+            <span class="card-badge pi-badge">رواد Pi</span>
+          </div>
+          <h3>جدوى وتسعير المشاريع بالـ Pi</h3>
+          <p>حساب سعر البيع العادل وهامش الربح المتوقع لمنتجاتك وخدماتك داخل Pi.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'جدوى وتسعير المشاريع بالـ Pi', 'calc-pi-venture.html')">
+            <span>دفع</span> <span class="pi-amount">0.000002</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card pioneer-special" data-category="pioneer">
+        <div>
+          <div class="card-top">
+            <div class="icon">🌱</div>
+            <span class="card-badge pi-badge">اقتصاد Pi</span>
+          </div>
+          <h3>أثر التداول والادخار المصغر</h3>
+          <p>تقدير الأثر التراكمي للمدفوعات والادخار اليومي الصغير بمرور الوقت.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'أثر التداول والادخار المصغر', 'calc-pi-micro.html')">
+            <span>دفع</span> <span class="pi-amount">0.000002</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <div class="calc-card pioneer-special" data-category="pioneer">
+        <div>
+          <div class="card-top">
+            <div class="icon">⏳</div>
+            <span class="card-badge pi-badge">قرارات</span>
+          </div>
+          <h3>تكلفة الفرص والوقت</h3>
+          <p>مقارنة قيمة الساعات المستثمرة في مشروع أو مهارة بالعائد المتوقع.</p>
+        </div>
+        <div>
+          <button type="button" class="calc-pay-btn" onclick="payAndOpenCalculator(this, 'تكلفة الفرص والوقت', 'calc-opportunity-cost.html')">
+            <span>دفع</span> <span class="pi-amount">0.000002</span> <span class="pi-green-symbol">π</span>
+          </button>
+          <div class="calc-pay-msg"></div>
+        </div>
+      </div>
+
+      <!-- الحاسبات الأصلية الـ 20 -->
       <div class="calc-card" data-category="finance">
         <div>
           <div class="card-top">
@@ -1502,6 +1797,81 @@
     </div>
   </section>
 
+  <!-- INTERACTIVE WHAT-IF LAB & VAULT -->
+  <section id="what-if-lab" class="lab-section">
+    <div class="lab-grid">
+
+      <!-- What-If Scenario Simulator + Presets + Shareable Card -->
+      <div class="lab-card">
+        <h3>⚡ محاكي السيناريوهات (ماذا لو؟) للرواد</h3>
+        <p class="lab-sub">حرّك المؤشرات لاختبار التسعير والعائد فورًا أو اختر قالبًا جاهزًا</p>
+
+        <div class="preset-row">
+          <button type="button" class="preset-chip" onclick="applyPreset(12, 25, 30)">متجر رقمي سريع</button>
+          <button type="button" class="preset-chip" onclick="applyPreset(45, 35, 20)">خدمة استشارية</button>
+          <button type="button" class="preset-chip" onclick="applyPreset(8, 50, 60)">منتج منخفض التكلفة</button>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>التكلفة الأساسية للوحدة</span>
+            <span><strong id="costVal">12</strong> <span style="color:#16a34a;">π</span></span>
+          </div>
+          <input id="simCost" type="range" min="1" max="100" value="12" oninput="updateSimulator()">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>هامش الربح المستهدف</span>
+            <span><strong id="marginVal">25</strong>%</span>
+          </div>
+          <input id="simMargin" type="range" min="5" max="100" value="25" oninput="updateSimulator()">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>عدد الوحدات المتوقع بيعها</span>
+            <span><strong id="unitsVal">30</strong> وحدة</span>
+          </div>
+          <input id="simUnits" type="range" min="1" max="200" value="30" oninput="updateSimulator()">
+        </div>
+
+        <div class="sim-result-box" id="shareableResultCard">
+          <div class="sim-kpi" id="simPriceOutput">سعر البيع: 15.00 π</div>
+          <div class="sim-explain" id="simProfitOutput">إجمالي الربح المتوقع: 90.00 π عبر 30 وحدة.</div>
+          <div class="formula-box">
+            المعادلة: السعر = التكلفة × (1 + هامش الربح ÷ 100) | الربح = (السعر − التكلفة) × الوحدات
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="lab-btn lab-btn-primary" onclick="saveAndShareResult()">
+              📤 مشاركة ونسخ البطاقة
+            </button>
+            <button type="button" class="lab-btn lab-btn-secondary" onclick="saveCurrentToVault()">
+              💾 حفظ في سجلي
+            </button>
+          </div>
+          <div id="shareFeedback" style="font-size:12px;color:#86efac;margin-top:8px;min-height:16px;"></div>
+        </div>
+      </div>
+
+      <!-- My Calculation Vault -->
+      <div class="lab-card">
+        <h3>🗂️ سجل حساباتي (My Vault)</h3>
+        <p class="lab-sub">محفوظات سيناريوهاتك الأخيرة للعودة إليها ومقارنتها بسهولة</p>
+
+        <div id="vaultList" class="vault-list">
+          <div class="vault-item">
+            <div>
+              <strong>لا توجد حسابات محفوظة بعد</strong>
+              <span>احفظ أي سيناريو من المحاكي ليظهر هنا تلقائيًا</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <!-- PROMO SLIDER -->
   <div class="banner-slider">
     <div class="banner-track">
@@ -1620,7 +1990,7 @@
 
         <div class="form-group">
           <label for="complaintRef">اسم الحاسبة أو رقم المعاملة (اختياري)</label>
-          <input id="complaintRef" type="text" placeholder="مثال: حاسبة النسبة المئوية أو Payment ID">
+          <input id="complaintRef" type="text" placeholder="مثال: جدوى وتسعير المشاريع بالـ Pi أو Payment ID">
         </div>
 
         <div class="form-group">
@@ -1639,13 +2009,14 @@
     <div class="footer-grid">
       <div>
         <h2>SmartCalc Hub</h2>
-        <p>منصة إلكترونية عصرية تضم أفضل الحاسبات المالية والصحية والرياضية مع تكامل الدفع عبر Pi Network.</p>
+        <p>منصة إلكترونية عصرية تضم أفضل الحاسبات المالية والصحية والرياضية وحاسبات الرواد مع الدفع عبر Pi Network.</p>
       </div>
 
       <div>
         <h3>روابط سريعة</h3>
         <p><a href="index.html">الرئيسية</a></p>
         <p><a href="#calculators">الحاسبات</a></p>
+        <p><a href="#what-if-lab">مختبر القرارات</a></p>
         <p><a href="blog.html">المقالات</a></p>
       </div>
 
@@ -1703,6 +2074,114 @@
         filterCalculators();
       });
     });
+
+    // محاكي السيناريوهات (What-If) + القوالب الجاهزة + بطاقة المشاركة + السجل
+    function getSimSummary() {
+      const cost = Number(document.getElementById("simCost")?.value || 12);
+      const margin = Number(document.getElementById("simMargin")?.value || 25);
+      const units = Number(document.getElementById("simUnits")?.value || 30);
+
+      const price = cost * (1 + margin / 100);
+      const unitProfit = price - cost;
+      const totalProfit = unitProfit * units;
+
+      return { cost, margin, units, price, totalProfit };
+    }
+
+    function updateSimulator() {
+      const { cost, margin, units, price, totalProfit } = getSimSummary();
+      document.getElementById("costVal").textContent = cost;
+      document.getElementById("marginVal").textContent = margin;
+      document.getElementById("unitsVal").textContent = units;
+
+      document.getElementById("simPriceOutput").innerHTML =
+        `سعر البيع: ${price.toFixed(2)} <span style="color:#4ade80;">π</span>`;
+      document.getElementById("simProfitOutput").innerHTML =
+        `إجمالي الربح المتوقع: <strong>${totalProfit.toFixed(2)} π</strong> عبر ${units} وحدة.`;
+    }
+
+    function applyPreset(cost, margin, units) {
+      document.getElementById("simCost").value = cost;
+      document.getElementById("simMargin").value = margin;
+      document.getElementById("simUnits").value = units;
+      updateSimulator();
+    }
+
+    function saveCurrentToVault() {
+      const { cost, margin, units, price, totalProfit } = getSimSummary();
+      const entry = {
+        title: `سعر ${price.toFixed(2)} π | ربح ${totalProfit.toFixed(2)} π`,
+        meta: `تكلفة ${cost} π • هامش ${margin}% • ${units} وحدة`,
+        time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })
+      };
+
+      try {
+        const list = JSON.parse(localStorage.getItem("smartcalc_vault") || "[]");
+        list.unshift(entry);
+        localStorage.setItem("smartcalc_vault", JSON.stringify(list.slice(0, 12)));
+      } catch (e) {
+        console.warn("Vault storage error:", e);
+      }
+
+      renderVault();
+    }
+
+    function renderVault() {
+      const vaultEl = document.getElementById("vaultList");
+      if (!vaultEl) return;
+
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem("smartcalc_vault") || "[]");
+      } catch (e) {
+        list = [];
+      }
+
+      if (!list.length) {
+        vaultEl.innerHTML = `
+          <div class="vault-item">
+            <div>
+              <strong>لا توجد حسابات محفوظة بعد</strong>
+              <span>احفظ أي سيناريو من المحاكي ليظهر هنا تلقائيًا</span>
+            </div>
+          </div>`;
+        return;
+      }
+
+      vaultEl.innerHTML = list.map(item => `
+        <div class="vault-item">
+          <div>
+            <strong>${item.title}</strong>
+            <span>${item.meta}</span>
+          </div>
+          <span style="color:#64748b;font-size:11px;">${item.time}</span>
+        </div>
+      `).join("");
+    }
+
+    async function saveAndShareResult() {
+      saveCurrentToVault();
+      const { cost, margin, units, price, totalProfit } = getSimSummary();
+      const shareText = `SmartCalc Hub | سعر البيع: ${price.toFixed(2)} π | الربح المتوقع: ${totalProfit.toFixed(2)} π (تكلفة ${cost} π، هامش ${margin}%، ${units} وحدة)`;
+      const feedback = document.getElementById("shareFeedback");
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "نتيجة حساب SmartCalc Hub", text: shareText });
+          if (feedback) feedback.textContent = "تمت مشاركة بطاقة النتيجة وحفظها في سجلك!";
+          return;
+        } catch (err) {
+          // fallback to clipboard
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(shareText);
+        if (feedback) feedback.textContent = "تم نسخ بطاقة النتيجة وحفظها في سجلك جاهزة للمشاركة!";
+      } catch (err) {
+        if (feedback) feedback.textContent = "تم حفظ النتيجة في سجلك.";
+      }
+    }
 
     // نافذة خدمة العملاء والشكاوى
     function openSupportModal(prefillRef = "") {
@@ -1877,7 +2356,11 @@
       }
     }
 
-    window.addEventListener("DOMContentLoaded", initPiSdk);
+    window.addEventListener("DOMContentLoaded", () => {
+      initPiSdk();
+      updateSimulator();
+      renderVault();
+    });
   </script>
 
 </body>
