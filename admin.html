@@ -73,6 +73,7 @@
       border-radius: 12px;
       font-size: 13px;
       margin-bottom: 22px;
+      word-break: break-word;
     }
 
     .kpi-grid {
@@ -131,7 +132,7 @@
         <option value="remote">السيرفر عن بُعد (/api/admin/overview)</option>
         <option value="local">بيانات المتصفح المحلية (LocalStorage)</option>
       </select>
-      <input id="serverBaseUrl" type="text" placeholder="رابط السيرفر (مثال: https://api.example.com)">
+      <input id="serverBaseUrl" type="text" placeholder="رابط السيرفر (اتركه فارغًا لنفس النطاق)">
       <input id="adminKeyInput" type="password" placeholder="أدخل مفتاح الأدمن السري">
       <button type="button" onclick="loadDashboard()">تحديث البيانات</button>
       <button type="button" class="secondary" onclick="exportJson()">تصدير JSON</button>
@@ -293,13 +294,23 @@
 
       try {
         statusEl.textContent = "جاري جلب البيانات من السيرفر عن بُعد...";
-        const res = await fetch(`${baseUrl}/api/admin/overview`, {
+        const endpoint = `${baseUrl}/api/admin/overview`;
+        const res = await fetch(endpoint, {
           headers: { "x-admin-key": key }
         });
-        const json = await res.json();
-        if (!res.ok || !json.ok) {
-          throw new Error(json.error || "مفتاح الأدمن غير صحيح");
+
+        const rawText = await res.text();
+        let json;
+        try {
+          json = JSON.parse(rawText);
+        } catch (parseErr) {
+          throw new Error(`الاستجابة ليست JSON (HTTP ${res.status}) من ${endpoint} — تحقق من نشر Functions وربط SMARTCALC_KV`);
         }
+
+        if (!res.ok || !json.ok) {
+          throw new Error(json.error || `خطأ HTTP ${res.status}`);
+        }
+
         renderSnapshot(json);
         statusEl.textContent = "تم التحديث بنجاح من السيرفر عن بُعد في " + new Date().toLocaleTimeString("ar-EG");
       } catch (err) {
