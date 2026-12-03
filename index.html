@@ -681,7 +681,6 @@
       max-width: 640px;
     }
 
-    /* Category Filter Tabs */
     .filter-tabs {
       display: flex;
       justify-content: center;
@@ -714,7 +713,6 @@
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
     }
 
-    /* Calculator Cards Grid */
     .calculator-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
@@ -2338,11 +2336,102 @@
   <!-- JAVASCRIPT -->
   <script>
     // =====================
+    // نظام التتبع عن بُعد وربط لوحة الإدارة (Admin Telemetry)
+    // =====================
+    const ADMIN_EVENTS_KEY = "smartcalc_admin_events_v1";
+    const ADMIN_USERS_KEY = "smartcalc_admin_users_v1";
+    const BACKEND_TRACK_URL = "/api/track";
+
+    function getDeviceInfoLabel() {
+      const ua = navigator.userAgent || "";
+      const isPiBrowser = /PiBrowser/i.test(ua);
+      const isMobile = /Android|iPhone|iPad|Mobile/i.test(ua);
+      return `${isPiBrowser ? "Pi Browser" : "Web"} • ${isMobile ? "Mobile" : "Desktop"}`;
+    }
+
+    function upsertTrackedUser(piUser) {
+      if (!piUser || !piUser.username) return;
+      try {
+        const users = JSON.parse(localStorage.getItem(ADMIN_USERS_KEY) || "{}");
+        const key = "@" + piUser.username;
+        const now = new Date().toISOString();
+
+        if (!users[key]) {
+          users[key] = {
+            username: key,
+            uid: piUser.uid || "",
+            firstSeen: now,
+            lastSeen: now,
+            loginsCount: 1,
+            calcUsesCount: 0,
+            totalPiPaid: 0,
+            device: getDeviceInfoLabel()
+          };
+        } else {
+          users[key].lastSeen = now;
+          users[key].loginsCount = (users[key].loginsCount || 0) + 1;
+          users[key].device = getDeviceInfoLabel();
+        }
+
+        localStorage.setItem(ADMIN_USERS_KEY, JSON.stringify(users));
+      } catch (e) {
+        console.warn("User tracking error:", e);
+      }
+    }
+
+    async function sendAdminEvent(eventType, payload = {}) {
+      const actor = currentUser && currentUser.username
+        ? "@" + currentUser.username
+        : (typeof rewardsState !== "undefined" && rewardsState && rewardsState.refCode
+          ? "زائر (" + rewardsState.refCode + ")"
+          : "زائر");
+
+      const eventRecord = {
+        id: "EVT-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+        type: eventType,
+        user: actor,
+        device: getDeviceInfoLabel(),
+        timestamp: new Date().toISOString(),
+        ...payload
+      };
+
+      try {
+        const events = JSON.parse(localStorage.getItem(ADMIN_EVENTS_KEY) || "[]");
+        events.unshift(eventRecord);
+        localStorage.setItem(ADMIN_EVENTS_KEY, JSON.stringify(events.slice(0, 500)));
+
+        if (eventType === "calculator_use" && currentUser && currentUser.username) {
+          const users = JSON.parse(localStorage.getItem(ADMIN_USERS_KEY) || "{}");
+          const key = "@" + currentUser.username;
+          if (users[key]) {
+            users[key].calcUsesCount = (users[key].calcUsesCount || 0) + 1;
+            users[key].totalPiPaid = Number(((users[key].totalPiPaid || 0) + Number(payload.amount || 0)).toFixed(7));
+            users[key].lastSeen = eventRecord.timestamp;
+            localStorage.setItem(ADMIN_USERS_KEY, JSON.stringify(users));
+          }
+        }
+      } catch (e) {
+        console.warn("Event storage error:", e);
+      }
+
+      try {
+        await fetch(BACKEND_TRACK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(eventRecord),
+          keepalive: true
+        });
+      } catch (err) {
+        // Offline or static-only mode fallback
+      }
+    }
+
+    // =====================
     // نظام النقاط، الدخول اليومي (30 يومًا)، الإحالة وخصم 30%
     // =====================
     const REWARD_STORAGE_KEY = "smartcalc_rewards_v1";
     const BASE_CALC_AMOUNT = 0.000002;
-    const DISCOUNT_RATE = 0.30; // 30% خصم بعد 30 يوم دخول
+    const DISCOUNT_RATE = 0.30;
     const MONTHLY_TARGET_DAYS = 30;
     const DAILY_CHECKIN_POINTS = 10;
     const REFERRAL_BONUS_POINTS = 25;
@@ -2396,9 +2485,9 @@
 
     function getCurrentCalcAmount() {
       if (isThirtyDayDiscountUnlocked()) {
-        return Number((BASE_CALC_AMOUNT * (1 - DISCOUNT_RATE)).toFixed(7)); // 0.0000014
+        return Number((BASE_CALC_AMOUNT * (1 - DISCOUNT_RATE)).toFixed(7));
       }
-      return BASE_CALC_AMOUNT; // 0.000002
+      return BASE_CALC_AMOUNT;
     }
 
     function refreshCalculatorButtonsPricing() {
@@ -2495,6 +2584,10 @@
 
       saveRewardsState();
       renderRewardsUI();
+      sendAdminEvent("daily_checkin", {
+        pointsEarned: DAILY_CHECKIN_POINTS,
+        checkinDays: rewardsState.checkinDays
+      });
 
       if (msgEl) {
         if (isThirtyDayDiscountUnlocked()) {
@@ -2512,6 +2605,11 @@
       rewardsState.points += REFERRAL_BONUS_POINTS;
       saveRewardsState();
       renderRewardsUI();
+      sendAdminEvent("referral", {
+        pointsEarned: REFERRAL_BONUS_POINTS,
+        referralsCount: rewardsState.referralsCount,
+        source: sourceLabel
+      });
 
       if (msgEl) {
         msgEl.textContent = `🎉 تم احتساب ${sourceLabel} وإضافة +${REFERRAL_BONUS_POINTS} نقطة إلى رصيدك!`;
@@ -2545,6 +2643,7 @@
           rewardsState.referredBy = refParam;
           rewardsState.points += 15;
           saveRewardsState();
+          sendAdminEvent("referral_inbound", { referredBy: refParam, bonusPoints: 15 });
           const msgEl = document.getElementById("referralMsg");
           if (msgEl) {
             msgEl.textContent = `تم تفعيل كود الإحالة (${refParam}) ومنحك +15 نقطة ترحيبية!`;
@@ -2759,6 +2858,8 @@
         console.warn("LocalStorage unavailable:", e);
       }
 
+      sendAdminEvent("complaint", { ticketId, type, ref, reportedBy: user });
+
       if (feedback) {
         feedback.textContent = "تم تسجيل شكواك بنجاح! رقم التذكرة: " + ticketId;
       }
@@ -2804,6 +2905,8 @@
         currentUser = authResult.user;
         const username = currentUser && currentUser.username ? currentUser.username : "مستخدم Pi";
         setPiUserStatus("تم الدخول إلى Pi بحساب: @" + username);
+        upsertTrackedUser(currentUser);
+        sendAdminEvent("login", { uid: currentUser.uid || "" });
       } catch (err) {
         setPiUserStatus("تعذر الدخول إلى Pi: " + (err && err.message ? err.message : err));
       } finally {
@@ -2837,6 +2940,8 @@
           currentUser = authResult.user;
           const username = currentUser && currentUser.username ? currentUser.username : "مستخدم Pi";
           setPiUserStatus("تم الدخول إلى Pi بحساب: @" + username);
+          upsertTrackedUser(currentUser);
+          sendAdminEvent("login", { uid: currentUser.uid || "" });
         }
 
         updateMsg(`جاري فتح نافذة الدفع (${finalAmount} π${discountApplied ? " - خصم 30%" : ""})...`);
@@ -2858,6 +2963,14 @@
             },
             onReadyForServerCompletion: function (paymentId, txid) {
               updateMsg(`تم الدفع (${finalAmount} π). جاري فتح الحاسبة...`);
+              sendAdminEvent("calculator_use", {
+                calculator: calcName,
+                page: calcPage,
+                amount: finalAmount,
+                discountApplied: discountApplied,
+                paymentId: paymentId,
+                txid: txid || ""
+              });
               if (btn) btn.disabled = false;
               if (calcPage) {
                 window.location.href = calcPage;
