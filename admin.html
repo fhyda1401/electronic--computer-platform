@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>لوحة إدارة SmartCalc Hub | Admin Dashboard</title>
+  <title>لوحة إدارة Electronic Computer Platform | Admin Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -15,6 +15,8 @@
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
       --accent-green: #4ade80;
+      --accent-amber: #fbbf24;
+      --accent-red: #f87171;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --border: rgba(255, 255, 255, 0.08);
@@ -22,6 +24,40 @@
 
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
     body { background: var(--bg-dark); color: var(--text-main); padding: 24px 5%; line-height: 1.65; }
+
+    /* شاشة تسجيل دخول الأدمن */
+    #loginGate {
+      max-width: 440px;
+      margin: 60px auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    #loginGate h1 { font-size: 20px; font-weight: 900; color: #60a5fa; margin-bottom: 6px; }
+    #loginGate p { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+    #loginGate input {
+      width: 100%;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: var(--bg-input);
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    #loginError {
+      color: var(--accent-red);
+      font-size: 13px;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    #dashboardContent { display: none; }
 
     .topbar {
       display: flex;
@@ -36,10 +72,11 @@
       margin-bottom: 18px;
     }
 
-    .topbar h1 { font-size: 21px; font-weight: 900; color: #60a5fa; }
+    .topbar h1 { font-size: 20px; font-weight: 900; color: #60a5fa; }
+    .topbar small { display: block; font-size: 12px; color: var(--text-muted); font-weight: 600; }
 
     .auth-box { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .auth-box input, .auth-box select {
+    .auth-box select {
       padding: 10px 14px;
       border-radius: 10px;
       border: 1px solid #334155;
@@ -59,11 +96,14 @@
       cursor: pointer;
       font-size: 13px;
       transition: 0.2s;
+      width: auto;
     }
 
     button:hover { background: var(--primary-hover); }
     button.secondary { background: #1e293b; border: 1px solid #334155; }
     button.secondary:hover { background: #334155; }
+    button.danger { background: rgba(248, 113, 113, 0.16); color: var(--accent-red); border: 1px solid rgba(248, 113, 113, 0.35); }
+    button.danger:hover { background: rgba(248, 113, 113, 0.28); }
 
     .status-note {
       background: rgba(37, 99, 235, 0.1);
@@ -104,9 +144,18 @@
 
     .panel h2 { font-size: 18px; font-weight: 800; margin-bottom: 14px; color: #e2e8f0; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 620px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 660px; }
     th, td { padding: 11px 12px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.06); }
     th { color: #93c5fd; font-weight: 800; }
+
+    select.status-select {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: var(--bg-input);
+      color: #fff;
+      font-size: 12px;
+    }
 
     .badge {
       padding: 3px 10px;
@@ -118,220 +167,452 @@
       display: inline-block;
     }
 
+    .badge.warn {
+      background: rgba(251,191,36,0.16);
+      color: var(--accent-amber);
+    }
+
     @media (max-width: 640px) {
       body { padding: 16px 4%; }
-      .auth-box input, .auth-box select, button { width: 100%; }
+      .auth-box select, .auth-box button { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <h1>🛡️ لوحة متابعة وإدارة SmartCalc Hub عن بُعد</h1>
-    <div class="auth-box">
-      <select id="dataSourceMode">
-        <option value="remote">السيرفر عن بُعد (/api/admin/overview)</option>
-        <option value="local">بيانات المتصفح المحلية (LocalStorage)</option>
-      </select>
-      <input id="serverBaseUrl" type="text" placeholder="رابط السيرفر (اتركه فارغًا لنفس النطاق)">
-      <input id="adminKeyInput" type="password" placeholder="أدخل مفتاح الأدمن السري">
-      <button type="button" onclick="loadDashboard()">تحديث البيانات</button>
-      <button type="button" class="secondary" onclick="exportJson()">تصدير JSON</button>
+
+  <!-- بوابة دخول الأدمن عبر Firebase Auth -->
+  <div id="loginGate">
+    <h1>🛡️ تسجيل دخول الأدمن</h1>
+    <p>Electronic Computer Platform — الوصول محصور بالمدير المعتمد</p>
+    <input id="adminEmailInput" type="email" placeholder="البريد الإلكتروني للأدمن" autocomplete="username">
+    <input id="adminPasswordInput" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+    <div id="loginError"></div>
+    <button id="loginBtn" type="button" style="width:100%;">دخول إلى لوحة التحكم</button>
+  </div>
+
+  <!-- لوحة الإدارة الرئيسية -->
+  <div id="dashboardContent">
+    <div class="topbar">
+      <div>
+        <h1>🛡️ لوحة متابعة وإدارة Electronic Computer Platform</h1>
+        <small id="adminSessionLabel">متصل كمدير</small>
+      </div>
+      <div class="auth-box">
+        <select id="dataSourceMode">
+          <option value="firestore">قاعدة البيانات السحابية (Firestore)</option>
+          <option value="local">بيانات المتصفح المحلية (LocalStorage)</option>
+        </select>
+        <button id="refreshBtn" type="button">تحديث البيانات</button>
+        <button id="exportBtn" type="button" class="secondary">تصدير JSON</button>
+        <button id="logoutBtn" type="button" class="danger">تسجيل خروج</button>
+      </div>
+    </div>
+
+    <div id="syncStatus" class="status-note">
+      جاري المزامنة الفورية مع قاعدة بيانات Firebase...
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><span>المسجلون والزوار</span><strong id="kpiUsers">0</strong></div>
+      <div class="kpi-card"><span>إجمالي الطلبات والمشتريات</span><strong id="kpiOrders">0</strong></div>
+      <div class="kpi-card"><span>إجمالي المبيعات</span><strong id="kpiRevenue">0</strong></div>
+      <div class="kpi-card"><span>الشكاوى والبلاغات</span><strong id="kpiComplaints">0</strong></div>
+    </div>
+
+    <div class="panel">
+      <h2>🛒 الطلبات والمشتريات</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>رقم الطلب</th>
+            <th>العميل</th>
+            <th>المنتج / الخدمة</th>
+            <th>المبلغ</th>
+            <th>الحالة</th>
+            <th>الوقت</th>
+            <th>تحديث</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+          <tr><td colspan="7">لا توجد طلبات بعد</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>📩 الشكاوى والبلاغات</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>المرسل</th>
+            <th>التواصل</th>
+            <th>الموضوع</th>
+            <th>التفاصيل</th>
+            <th>الحالة</th>
+            <th>الوقت</th>
+            <th>تحديث</th>
+          </tr>
+        </thead>
+        <tbody id="complaintsTableBody">
+          <tr><td colspan="7">لا توجد شكاوى بعد</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>👥 سجل المستخدمين والزوار</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>المستخدم</th>
+            <th>البريد / المعرف</th>
+            <th>عدد الدخول</th>
+            <th>الجهاز</th>
+            <th>آخر ظهور</th>
+          </tr>
+        </thead>
+        <tbody id="usersTableBody">
+          <tr><td colspan="5">لا يوجد مستخدمون مسجلون بعد</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
-  <div id="syncStatus" class="status-note">
-    أدخل مفتاح الأدمن السري واضغط <strong>تحديث البيانات</strong> لجلب الإحصاءات والمستخدمين واستخدام الحاسبات.
-  </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      onSnapshot,
+      getDocs,
+      doc,
+      updateDoc,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  <div class="kpi-grid">
-    <div class="kpi-card"><span>المسجلون في التطبيق</span><strong id="kpiUsers">0</strong></div>
-    <div class="kpi-card"><span>مرات استخدام الحاسبات</span><strong id="kpiCalcUses">0</strong></div>
-    <div class="kpi-card"><span>إجمالي المدفوعات (π)</span><strong id="kpiPiTotal">0 π</strong></div>
-    <div class="kpi-card"><span>الشكاوى والبلاغات</span><strong id="kpiComplaints">0</strong></div>
-  </div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDF06fkTzv7XhP54kS7IxusoV4XP4dtHBo",
+      authDomain: "electronic--computer-platform.firebaseapp.com",
+      projectId: "electronic--computer-platform",
+      storageBucket: "electronic--computer-platform.firebasestorage.app",
+      messagingSenderId: "313801315517",
+      appId: "1:313801315517:web:10f5aa8fbcd769d984d3d4",
+      measurementId: "G-DWVLH3HE0X"
+    };
 
-  <div class="panel">
-    <h2>👥 سجل المستخدمين المسجلين عبر Pi</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>المستخدم</th>
-          <th>عدد الدخول</th>
-          <th>استخدام الحاسبات</th>
-          <th>إجمالي الدفع (π)</th>
-          <th>الجهاز</th>
-          <th>آخر ظهور</th>
-        </tr>
-      </thead>
-      <tbody id="usersTableBody">
-        <tr><td colspan="6">لا توجد بيانات بعد</td></tr>
-      </tbody>
-    </table>
-  </div>
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (e) {}
 
-  <div class="panel">
-    <h2>🧮 سجل استخدام الحاسبات والنشاط المباشر</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>النوع</th>
-          <th>المستخدم</th>
-          <th>الحاسبة / التفاصيل</th>
-          <th>القيمة</th>
-          <th>الوقت</th>
-        </tr>
-      </thead>
-      <tbody id="eventsTableBody">
-        <tr><td colspan="5">لا توجد أحداث مسجلة بعد</td></tr>
-      </tbody>
-    </table>
-  </div>
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-  <script>
-    const ADMIN_PREFS_KEY = "smartcalc_admin_prefs_v1";
-    let latestSnapshot = { users: [], events: [], stats: {} };
+    let unsubscribers = [];
+    let currentState = { users: [], orders: [], complaints: [] };
+    let latestSnapshot = { stats: {}, users: [], orders: [], complaints: [] };
 
-    function savePrefs() {
-      try {
-        const baseUrl = document.getElementById("serverBaseUrl").value.trim();
-        const mode = document.getElementById("dataSourceMode").value;
-        localStorage.setItem(ADMIN_PREFS_KEY, JSON.stringify({ baseUrl, mode }));
-      } catch (e) {}
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function restorePrefs() {
-      try {
-        const raw = localStorage.getItem(ADMIN_PREFS_KEY);
-        if (!raw) return;
-        const prefs = JSON.parse(raw);
-        if (prefs.baseUrl) document.getElementById("serverBaseUrl").value = prefs.baseUrl;
-        if (prefs.mode) document.getElementById("dataSourceMode").value = prefs.mode;
-      } catch (e) {}
+    function formatTime(ts) {
+      if (!ts) return "-";
+      const date = ts.toDate ? ts.toDate() : new Date(ts);
+      if (isNaN(date.getTime())) return "-";
+      return date.toLocaleString("ar-EG");
     }
 
     function buildLocalSnapshot() {
       const usersMap = JSON.parse(localStorage.getItem("smartcalc_admin_users_v1") || "{}");
       const users = Object.values(usersMap);
       const events = JSON.parse(localStorage.getItem("smartcalc_admin_events_v1") || "[]");
-      const calcEvents = events.filter(e => e.type === "calculator_use");
-      const totalPi = calcEvents.reduce((acc, item) => acc + Number(item.amount || 0), 0);
+      const complaints = events.filter(e => e.type === "complaint").map((c, idx) => ({
+        id: c.ticketId || `loc_${idx + 1}`,
+        senderName: c.user || "زائر",
+        contact: "-",
+        subject: c.type || "بلاغ",
+        message: c.calculator || "-",
+        status: "مفتوحة",
+        createdAt: c.timestamp
+      }));
+      const orders = events.filter(e => e.type === "calculator_use" && e.amount != null).map((o, idx) => ({
+        id: `ord_${idx + 1}`,
+        customerName: o.user || "زائر",
+        customerContact: "-",
+        productName: o.calculator || "خدمة",
+        amount: Number(o.amount || 0),
+        status: "مكتمل",
+        createdAt: o.timestamp
+      }));
 
-      return {
-        stats: {
-          registeredUsers: users.length,
-          totalCalcUses: calcEvents.length,
-          totalPiCollected: Number(totalPi.toFixed(7)),
-          complaintsCount: events.filter(e => e.type === "complaint").length
-        },
-        users,
-        events
-      };
+      return { users, orders, complaints };
     }
 
-    function renderSnapshot(data) {
-      latestSnapshot = data;
-      const s = data.stats || {};
-      document.getElementById("kpiUsers").textContent = s.registeredUsers ?? 0;
-      document.getElementById("kpiCalcUses").textContent = s.totalCalcUses ?? 0;
-      document.getElementById("kpiPiTotal").textContent = (s.totalPiCollected ?? 0) + " π";
-      document.getElementById("kpiComplaints").textContent = s.complaintsCount ?? 0;
+    function renderAll(data) {
+      const users = data.users || [];
+      const orders = data.orders || [];
+      const complaints = data.complaints || [];
 
-      const usersBody = document.getElementById("usersTableBody");
-      if (!data.users || !data.users.length) {
-        usersBody.innerHTML = `<tr><td colspan="6">لا يوجد مستخدمون مسجلون بعد</td></tr>`;
-      } else {
-        usersBody.innerHTML = data.users.map(u => `
-          <tr>
-            <td><strong>${u.username}</strong></td>
-            <td>${u.loginsCount || 1}</td>
-            <td>${u.calcUsesCount || 0}</td>
-            <td>${u.totalPiPaid || 0} π</td>
-            <td>${u.device || "-"}</td>
-            <td>${new Date(u.lastSeen).toLocaleString("ar-EG")}</td>
-          </tr>
-        `).join("");
-      }
+      const totalRevenue = orders.reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
 
-      const eventsBody = document.getElementById("eventsTableBody");
-      if (!data.events || !data.events.length) {
-        eventsBody.innerHTML = `<tr><td colspan="5">لا توجد أحداث مسجلة بعد</td></tr>`;
+      latestSnapshot = {
+        exportedAt: new Date().toISOString(),
+        stats: {
+          registeredUsers: users.length,
+          ordersCount: orders.length,
+          totalRevenue,
+          complaintsCount: complaints.length
+        },
+        users,
+        orders,
+        complaints
+      };
+
+      document.getElementById("kpiUsers").textContent = users.length;
+      document.getElementById("kpiOrders").textContent = orders.length;
+      document.getElementById("kpiRevenue").textContent = totalRevenue.toLocaleString("ar-EG");
+      document.getElementById("kpiComplaints").textContent = complaints.length;
+
+      // جدول الطلبات
+      const ordersBody = document.getElementById("ordersTableBody");
+      if (!orders.length) {
+        ordersBody.innerHTML = `<tr><td colspan="7">لا توجد طلبات مسجلة بعد</td></tr>`;
       } else {
-        eventsBody.innerHTML = data.events.slice(0, 120).map(ev => {
-          const detail = ev.calculator
-            ? `${ev.calculator}${ev.discountApplied ? " (خصم 30%)" : ""}`
-            : (ev.ticketId ? `تذكرة: ${ev.ticketId} (${ev.type || ""})` : (ev.type || "-"));
-          const val = ev.amount != null ? `${ev.amount} π` : (ev.pointsEarned ? `+${ev.pointsEarned} نقطة` : "-");
+        ordersBody.innerHTML = orders.map(o => {
+          const st = o.status || "جديد";
+          const badgeClass = st === "مكتمل" ? "badge" : "badge warn";
           return `
             <tr>
-              <td><span class="badge">${ev.type}</span></td>
-              <td>${ev.user || "زائر"}</td>
-              <td>${detail}</td>
-              <td>${val}</td>
-              <td>${new Date(ev.timestamp).toLocaleString("ar-EG")}</td>
+              <td>#${escapeHtml(String(o.id).slice(0, 8))}</td>
+              <td><strong>${escapeHtml(o.customerName || "زائر")}</strong><br><small style="color:#94a3b8">${escapeHtml(o.customerContact || "")}</small></td>
+              <td>${escapeHtml(o.productName || "-")}</td>
+              <td><strong>${escapeHtml(o.amount ?? 0)}</strong></td>
+              <td><span class="${badgeClass}">${escapeHtml(st)}</span></td>
+              <td>${escapeHtml(formatTime(o.createdAt))}</td>
+              <td>
+                <select class="status-select" data-col="orders" data-id="${escapeHtml(o.id)}">
+                  <option value="جديد" ${st === "جديد" ? "selected" : ""}>جديد</option>
+                  <option value="قيد التنفيذ" ${st === "قيد التنفيذ" ? "selected" : ""}>قيد التنفيذ</option>
+                  <option value="مكتمل" ${st === "مكتمل" ? "selected" : ""}>مكتمل</option>
+                  <option value="ملغي" ${st === "ملغي" ? "selected" : ""}>ملغي</option>
+                </select>
+              </td>
             </tr>
           `;
         }).join("");
       }
+
+      // جدول الشكاوى
+      const complaintsBody = document.getElementById("complaintsTableBody");
+      if (!complaints.length) {
+        complaintsBody.innerHTML = `<tr><td colspan="7">لا توجد شكاوى مسجلة بعد</td></tr>`;
+      } else {
+        complaintsBody.innerHTML = complaints.map(c => {
+          const st = c.status || "مفتوحة";
+          const badgeClass = st === "تم الحل" ? "badge" : "badge warn";
+          return `
+            <tr>
+              <td><strong>${escapeHtml(c.senderName || "عميل")}</strong></td>
+              <td>${escapeHtml(c.contact || "-")}</td>
+              <td>${escapeHtml(c.subject || "-")}</td>
+              <td>${escapeHtml(c.message || "-")}</td>
+              <td><span class="${badgeClass}">${escapeHtml(st)}</span></td>
+              <td>${escapeHtml(formatTime(c.createdAt))}</td>
+              <td>
+                <select class="status-select" data-col="complaints" data-id="${escapeHtml(c.id)}">
+                  <option value="مفتوحة" ${st === "مفتوحة" ? "selected" : ""}>مفتوحة</option>
+                  <option value="جاري المراجعة" ${st === "جاري المراجعة" ? "selected" : ""}>جاري المراجعة</option>
+                  <option value="تم الحل" ${st === "تم الحل" ? "selected" : ""}>تم الحل</option>
+                </select>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // جدول المستخدمين
+      const usersBody = document.getElementById("usersTableBody");
+      if (!users.length) {
+        usersBody.innerHTML = `<tr><td colspan="5">لا يوجد مستخدمون مسجلون بعد</td></tr>`;
+      } else {
+        usersBody.innerHTML = users.map(u => `
+          <tr>
+            <td><strong>${escapeHtml(u.name || u.username || "زائر")}</strong></td>
+            <td>${escapeHtml(u.email || u.phone || u.id || "-")}</td>
+            <td>${escapeHtml(u.loginsCount || 1)}</td>
+            <td>${escapeHtml(u.device || "-")}</td>
+            <td>${escapeHtml(formatTime(u.lastLogin || u.lastSeen))}</td>
+          </tr>
+        `).join("");
+      }
     }
 
-    async function loadDashboard() {
-      savePrefs();
+    function clearListeners() {
+      unsubscribers.forEach(fn => {
+        try { fn(); } catch (e) {}
+      });
+      unsubscribers = [];
+    }
+
+    function startFirestoreListeners() {
+      clearListeners();
+      const statusEl = document.getElementById("syncStatus");
+      statusEl.textContent = "متصل بقاعدة البيانات السحابية Firestore — التحديثات تظهر تلقائياً.";
+
+      const uQ = query(collection(db, "users"), orderBy("lastLogin", "desc"));
+      const oQ = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+      const cQ = query(collection(db, "complaints"), orderBy("createdAt", "desc"));
+
+      const unsubU = onSnapshot(uQ, (snap) => {
+        currentState.users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (document.getElementById("dataSourceMode").value === "firestore") {
+          renderAll(currentState);
+        }
+      }, (err) => {
+        statusEl.textContent = "تعذر قراءة المستخدمين (تحقق من قواعد الأمان أو حساب الأدمن): " + err.message;
+      });
+
+      const unsubO = onSnapshot(oQ, (snap) => {
+        currentState.orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (document.getElementById("dataSourceMode").value === "firestore") {
+          renderAll(currentState);
+        }
+      }, (err) => {
+        statusEl.textContent = "تعذر قراءة الطلبات (تحقق من قواعد الأمان أو حساب الأدمن): " + err.message;
+      });
+
+      const unsubC = onSnapshot(cQ, (snap) => {
+        currentState.complaints = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (document.getElementById("dataSourceMode").value === "firestore") {
+          renderAll(currentState);
+        }
+      }, (err) => {
+        statusEl.textContent = "تعذر قراءة الشكاوى (تحقق من قواعد الأمان أو حساب الأدمن): " + err.message;
+      });
+
+      unsubscribers.push(unsubU, unsubO, unsubC);
+    }
+
+    async function manualRefresh() {
       const mode = document.getElementById("dataSourceMode").value;
-      const baseUrl = document.getElementById("serverBaseUrl").value.trim().replace(/\/$/, "");
-      const key = document.getElementById("adminKeyInput").value.trim();
       const statusEl = document.getElementById("syncStatus");
 
       if (mode === "local") {
-        renderSnapshot(buildLocalSnapshot());
+        renderAll(buildLocalSnapshot());
         statusEl.textContent = "تم عرض البيانات المحلية المحفوظة في المتصفح.";
         return;
       }
 
-      if (!key) {
-        statusEl.textContent = "يرجى إدخال مفتاح الأدمن السري أولًا للمزامنة عن بُعد.";
+      try {
+        statusEl.textContent = "جاري تحديث البيانات من Firestore...";
+        const [uSnap, oSnap, cSnap] = await Promise.all([
+          getDocs(collection(db, "users")),
+          getDocs(collection(db, "orders")),
+          getDocs(collection(db, "complaints"))
+        ]);
+        currentState = {
+          users: uSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+          orders: oSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+          complaints: cSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+        };
+        renderAll(currentState);
+        statusEl.textContent = "تم التحديث بنجاح في " + new Date().toLocaleTimeString("ar-EG");
+      } catch (err) {
+        statusEl.textContent = "خطأ أثناء التحديث: " + err.message;
+      }
+    }
+
+    // تحديث حالة طلب أو شكوى في Firestore
+    document.addEventListener("change", async (e) => {
+      const sel = e.target.closest("select.status-select");
+      if (!sel) return;
+      const colName = sel.dataset.col;
+      const docId = sel.dataset.id;
+      const newStatus = sel.value;
+
+      if (document.getElementById("dataSourceMode").value !== "firestore") return;
+
+      try {
+        await updateDoc(doc(db, colName, docId), { status: newStatus });
+        document.getElementById("syncStatus").textContent = `تم تحديث الحالة إلى "${newStatus}" بنجاح.`;
+      } catch (err) {
+        alert("تعذر تحديث الحالة: " + err.message);
+      }
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      const email = document.getElementById("adminEmailInput").value.trim();
+      const pass = document.getElementById("adminPasswordInput").value;
+      const errEl = document.getElementById("loginError");
+      errEl.textContent = "";
+
+      if (!email || !pass) {
+        errEl.textContent = "يرجى إدخال البريد الإلكتروني وكلمة المرور.";
         return;
       }
 
       try {
-        statusEl.textContent = "جاري جلب البيانات من السيرفر عن بُعد...";
-        const endpoint = `${baseUrl}/api/admin/overview`;
-        const res = await fetch(endpoint, {
-          headers: { "x-admin-key": key }
-        });
-
-        const rawText = await res.text();
-        let json;
-        try {
-          json = JSON.parse(rawText);
-        } catch (parseErr) {
-          throw new Error(`الاستجابة ليست JSON (HTTP ${res.status}) من ${endpoint} — تحقق من نشر Functions وربط SMARTCALC_KV`);
-        }
-
-        if (!res.ok || !json.ok) {
-          throw new Error(json.error || `خطأ HTTP ${res.status}`);
-        }
-
-        renderSnapshot(json);
-        statusEl.textContent = "تم التحديث بنجاح من السيرفر عن بُعد في " + new Date().toLocaleTimeString("ar-EG");
+        await signInWithEmailAndPassword(auth, email, pass);
       } catch (err) {
-        statusEl.textContent = "تعذر الاتصال بالسيرفر (" + err.message + ") — تم عرض السجل المحلي المتاح.";
-        renderSnapshot(buildLocalSnapshot());
+        errEl.textContent = "فشل تسجيل الدخول: تأكد من صحة البريد وكلمة المرور وتفعيل Email/Password في Firebase.";
       }
-    }
+    });
 
-    function exportJson() {
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      clearListeners();
+      await signOut(auth);
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", manualRefresh);
+    document.getElementById("dataSourceMode").addEventListener("change", () => {
+      if (document.getElementById("dataSourceMode").value === "local") {
+        clearListeners();
+        renderAll(buildLocalSnapshot());
+        document.getElementById("syncStatus").textContent = "وضع البيانات المحلية (LocalStorage).";
+      } else {
+        startFirestoreListeners();
+      }
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(latestSnapshot, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `smartcalc-admin-${Date.now()}.json`;
+      a.download = `ecp-admin-${Date.now()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-    }
+    });
 
-    window.addEventListener("DOMContentLoaded", () => {
-      restorePrefs();
-      renderSnapshot(buildLocalSnapshot());
+    onAuthStateChanged(auth, (user) => {
+      const gate = document.getElementById("loginGate");
+      const dash = document.getElementById("dashboardContent");
+
+      if (user) {
+        gate.style.display = "none";
+        dash.style.display = "block";
+        document.getElementById("adminSessionLabel").textContent = `مسجل كـ: ${user.email}`;
+        if (document.getElementById("dataSourceMode").value === "firestore") {
+          startFirestoreListeners();
+        } else {
+          renderAll(buildLocalSnapshot());
+        }
+      } else {
+        clearListeners();
+        gate.style.display = "block";
+        dash.style.display = "none";
+      }
     });
   </script>
 </body>
