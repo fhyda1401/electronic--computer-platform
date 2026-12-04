@@ -2170,19 +2170,19 @@
       <div class="banner banner1">
         <h2>🔥 عروض AliExpress الكبرى</h2>
         <p>خصومات تصل إلى 70% على آلاف المنتجات المختارة.</p>
-        <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=d987c32b" target="_blank">تسوق الآن</a>
+        <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=d987c32b" target="_blank" rel="noopener">تسوق الآن</a>
       </div>
 
       <div class="banner banner2">
         <h2>📱 أحدث الإلكترونيات</h2>
         <p>هواتف وأجهزة ذكية وإكسسوارات بأسعار مميزة.</p>
-        <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=58dc81f3" target="_blank">شاهد العروض</a>
+        <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=58dc81f3" target="_blank" rel="noopener">شاهد العروض</a>
       </div>
 
       <div class="banner banner3">
         <h2>🎁 عروض اليوم الحصرية</h2>
         <p>أفضل التخفيضات اليومية لفترة محدودة.</p>
-        <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=0f80f9bb" target="_blank">احصل على الخصم</a>
+        <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=0f80f9bb" target="_blank" rel="noopener">احصل على الخصم</a>
       </div>
     </div>
   </div>
@@ -2204,7 +2204,7 @@
 
       <div class="deals-grid">
         <div class="deal-card">
-          <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=d987c32b" target="_blank">
+          <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=d987c32b" target="_blank" rel="noopener">
             <div class="deal-image electronics">📱</div>
             <div class="deal-content">
               <h3>إلكترونيات ذكية</h3>
@@ -2215,7 +2215,7 @@
         </div>
 
         <div class="deal-card">
-          <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=58dc81f3" target="_blank">
+          <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=58dc81f3" target="_blank" rel="noopener">
             <div class="deal-image fashion">👕</div>
             <div class="deal-content">
               <h3>الموضة والأزياء</h3>
@@ -2226,7 +2226,7 @@
         </div>
 
         <div class="deal-card">
-          <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=0f80f9bb" target="_blank">
+          <a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=0f80f9bb" target="_blank" rel="noopener">
             <div class="deal-image home">🏠</div>
             <div class="deal-content">
               <h3>المنزل والمطبخ</h3>
@@ -2322,9 +2322,9 @@
 
       <div>
         <h3>العروض</h3>
-        <p><a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=d987c32b" target="_blank">📱 الإلكترونيات</a></p>
-        <p><a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=58dc81f3" target="_blank">👕 الموضة</a></p>
-        <p><a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=0f80f9bb" target="_blank">🏠 المنزل</a></p>
+        <p><a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=d987c32b" target="_blank" rel="noopener">📱 الإلكترونيات</a></p>
+        <p><a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=58dc81f3" target="_blank" rel="noopener">👕 الموضة</a></p>
+        <p><a href="https://www.linkaraby.com/scripts/2xch8l8dq0?a_aid=gbi7p49h2hetp&a_bid=0f80f9bb" target="_blank" rel="noopener">🏠 المنزل</a></p>
       </div>
     </div>
 
@@ -2333,7 +2333,7 @@
     </div>
   </footer>
 
-  <!-- JAVASCRIPT -->
+  <!-- MAIN APPLICATION SCRIPT -->
   <script>
     // =====================
     // نظام التتبع عن بُعد وربط لوحة الإدارة (Admin Telemetry)
@@ -2356,6 +2356,11 @@
         const key = "@" + piUser.username;
         const now = new Date().toISOString();
 
+        localStorage.setItem("ecp_user_name", key);
+        if (piUser.uid) {
+          localStorage.setItem("ecp_user_email", piUser.uid);
+        }
+
         if (!users[key]) {
           users[key] = {
             username: key,
@@ -2374,6 +2379,10 @@
         }
 
         localStorage.setItem(ADMIN_USERS_KEY, JSON.stringify(users));
+
+        if (typeof window.syncFirebaseUser === "function") {
+          window.syncFirebaseUser(key, piUser.uid || key);
+        }
       } catch (e) {
         console.warn("User tracking error:", e);
       }
@@ -2799,7 +2808,7 @@
     }
 
     // =====================
-    // نافذة خدمة العملاء والشكاوى
+    // نافذة خدمة العملاء والشكاوى (مربوطة بلوحة الأدمن و Firebase)
     // =====================
     function openSupportModal(prefillRef = "") {
       const modal = document.getElementById("supportModal");
@@ -2832,7 +2841,7 @@
       }
     }
 
-    function submitComplaint(event) {
+    async function submitComplaint(event) {
       event.preventDefault();
       const type = document.getElementById("complaintType").value;
       const user = document.getElementById("complaintUser").value.trim();
@@ -2847,6 +2856,7 @@
         user,
         ref,
         details,
+        status: "مفتوحة",
         createdAt: new Date().toISOString()
       };
 
@@ -2859,6 +2869,14 @@
       }
 
       sendAdminEvent("complaint", { ticketId, type, ref, reportedBy: user });
+
+      if (typeof window.sendComplaint === "function") {
+        try {
+          await window.sendComplaint(user, ref || user, `[${ticketId}] ${type}`, details);
+        } catch (err) {
+          console.warn("Firebase complaint sync skipped:", err);
+        }
+      }
 
       if (feedback) {
         feedback.textContent = "تم تسجيل شكواك بنجاح! رقم التذكرة: " + ticketId;
@@ -2961,8 +2979,10 @@
             onReadyForServerApproval: function (paymentId) {
               updateMsg("بانتظار الاعتماد... (" + paymentId + ")");
             },
-            onReadyForServerCompletion: function (paymentId, txid) {
+            onReadyForServerCompletion: async function (paymentId, txid) {
               updateMsg(`تم الدفع (${finalAmount} π). جاري فتح الحاسبة...`);
+              const customerTag = currentUser && currentUser.username ? "@" + currentUser.username : "مستخدم Pi";
+
               sendAdminEvent("calculator_use", {
                 calculator: calcName,
                 page: calcPage,
@@ -2971,6 +2991,15 @@
                 paymentId: paymentId,
                 txid: txid || ""
               });
+
+              if (typeof window.sendOrder === "function") {
+                try {
+                  await window.sendOrder(customerTag, paymentId, calcName, finalAmount);
+                } catch (err) {
+                  console.warn("Firebase order sync skipped:", err);
+                }
+              }
+
               if (btn) btn.disabled = false;
               if (calcPage) {
                 window.location.href = calcPage;
@@ -2999,63 +3028,75 @@
       updateSimulator();
       renderVault();
     });
+  </script>
+
+  <!-- FIREBASE CLOUD SYNC MODULE -->
   <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getFirestore, collection, addDoc, setDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, setDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
-  };
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
+    const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("YOUR_");
 
-  // تسجيل زيارة المستخدم تلقائياً
-  async function recordVisit() {
-    let vid = localStorage.getItem("ecp_vid");
-    if (!vid) {
-      vid = "u_" + Math.random().toString(36).substring(2, 12);
-      localStorage.setItem("ecp_vid", vid);
+    if (isFirebaseConfigured) {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      function getVisitorId() {
+        let vid = localStorage.getItem("ecp_vid");
+        if (!vid) {
+          vid = "u_" + Math.random().toString(36).substring(2, 12);
+          localStorage.setItem("ecp_vid", vid);
+        }
+        return vid;
+      }
+
+      // تسجيل زيارة المستخدم تلقائياً
+      window.syncFirebaseUser = async function (userName, userContact) {
+        const vid = getVisitorId();
+        await setDoc(doc(db, "users", vid), {
+          name: userName || localStorage.getItem("ecp_user_name") || "زائر",
+          email: userContact || localStorage.getItem("ecp_user_email") || vid,
+          device: navigator.userAgent.includes("Mobile") ? "جوال" : "كمبيوتر",
+          lastLogin: serverTimestamp()
+        }, { merge: true });
+      };
+
+      window.syncFirebaseUser();
+
+      // استدعاء هذه الدالة عند إتمام دفع/شراء من العميل
+      window.sendOrder = async function (customerName, customerContact, productName, amount) {
+        await addDoc(collection(db, "orders"), {
+          customerName,
+          customerContact,
+          productName,
+          amount: Number(amount),
+          status: "جديد",
+          createdAt: serverTimestamp()
+        });
+      };
+
+      // استدعاء هذه الدالة عند إرسال شكوى من العميل
+      window.sendComplaint = async function (senderName, contact, subject, message) {
+        await addDoc(collection(db, "complaints"), {
+          senderName,
+          contact,
+          subject,
+          message,
+          status: "مفتوحة",
+          createdAt: serverTimestamp()
+        });
+      };
     }
-    await setDoc(doc(db, "users", vid), {
-      name: localStorage.getItem("ecp_user_name") || "زائر",
-      email: localStorage.getItem("ecp_user_email") || vid,
-      device: navigator.userAgent.includes("Mobile") ? "جوال" : "كمبيوتر",
-      lastLogin: serverTimestamp()
-    }, { merge: true });
-  }
-  recordVisit();
-
-  // استدعاء هذه الدالة عند إتمام شراء من العميل
-  window.sendOrder = async function(customerName, customerContact, productName, amount) {
-    await addDoc(collection(db, "orders"), {
-      customerName,
-      customerContact,
-      productName,
-      amount: Number(amount),
-      status: "جديد",
-      createdAt: serverTimestamp()
-    });
-  };
-
-  // استدعاء هذه الدالة عند إرسال شكوى من العميل
-  window.sendComplaint = async function(senderName, contact, subject, message) {
-    await addDoc(collection(db, "complaints"), {
-      senderName,
-      contact,
-      subject,
-      message,
-      status: "مفتوحة",
-      createdAt: serverTimestamp()
-    });
-  };
-</script>
-
+  </script>
 
 </body>
 </html>
