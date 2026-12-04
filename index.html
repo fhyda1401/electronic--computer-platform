@@ -2999,7 +2999,63 @@
       updateSimulator();
       renderVault();
     });
-  </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, addDoc, setDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // تسجيل زيارة المستخدم تلقائياً
+  async function recordVisit() {
+    let vid = localStorage.getItem("ecp_vid");
+    if (!vid) {
+      vid = "u_" + Math.random().toString(36).substring(2, 12);
+      localStorage.setItem("ecp_vid", vid);
+    }
+    await setDoc(doc(db, "users", vid), {
+      name: localStorage.getItem("ecp_user_name") || "زائر",
+      email: localStorage.getItem("ecp_user_email") || vid,
+      device: navigator.userAgent.includes("Mobile") ? "جوال" : "كمبيوتر",
+      lastLogin: serverTimestamp()
+    }, { merge: true });
+  }
+  recordVisit();
+
+  // استدعاء هذه الدالة عند إتمام شراء من العميل
+  window.sendOrder = async function(customerName, customerContact, productName, amount) {
+    await addDoc(collection(db, "orders"), {
+      customerName,
+      customerContact,
+      productName,
+      amount: Number(amount),
+      status: "جديد",
+      createdAt: serverTimestamp()
+    });
+  };
+
+  // استدعاء هذه الدالة عند إرسال شكوى من العميل
+  window.sendComplaint = async function(senderName, contact, subject, message) {
+    await addDoc(collection(db, "complaints"), {
+      senderName,
+      contact,
+      subject,
+      message,
+      status: "مفتوحة",
+      createdAt: serverTimestamp()
+    });
+  };
+</script>
+
 
 </body>
 </html>
