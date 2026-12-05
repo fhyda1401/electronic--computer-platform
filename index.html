@@ -58,6 +58,9 @@
       text-decoration: none;
     }
 
+    /* =====================
+       GLASSMORPHISM NAVBAR
+    ===================== */
     .navbar {
       background: rgba(9, 13, 22, 0.88);
       backdrop-filter: blur(14px);
@@ -182,6 +185,9 @@
       box-shadow: 0 6px 18px rgba(107, 63, 160, 0.45);
     }
 
+    /* =====================
+       MODERN ENTERPRISE HERO
+    ===================== */
     .hero {
       position: relative;
       padding: 80px 5% 85px;
@@ -390,6 +396,9 @@
       color: #94a3b8;
     }
 
+    /* =====================
+       TRUST & TRANSPARENCY BAR
+    ===================== */
     .trust-strip {
       max-width: 1260px;
       margin: -24px auto 12px;
@@ -430,6 +439,9 @@
       border-radius: 999px;
     }
 
+    /* =====================
+       REWARDS & REFERRAL SECTION
+    ===================== */
     .rewards-section {
       max-width: 1260px;
       margin: 28px auto 0;
@@ -629,6 +641,9 @@
       min-height: 18px;
     }
 
+    /* =====================
+       CALCULATORS SECTION
+    ===================== */
     .calc-section {
       max-width: 1260px;
       margin: 0 auto;
@@ -860,6 +875,9 @@
       word-break: break-word;
     }
 
+    /* =====================
+       INTERACTIVE LAB & VAULT SECTION
+    ===================== */
     .lab-section {
       max-width: 1260px;
       margin: 28px auto 0;
@@ -1032,6 +1050,9 @@
       font-size: 12px;
     }
 
+    /* =====================
+       PROMO BANNER SLIDER
+    ===================== */
     .banner-slider {
       max-width: 1260px;
       width: 90%;
@@ -1100,6 +1121,9 @@
       100% { transform: translateX(0); }
     }
 
+    /* =====================
+       AD SLOT
+    ===================== */
     .ad-area {
       max-width: 1260px;
       width: 90%;
@@ -1125,6 +1149,9 @@
       font-size: 14px;
     }
 
+    /* =====================
+       ALIEXPRESS DEALS
+    ===================== */
     .deals-section {
       background: #f1f5f9;
       padding: 70px 5%;
@@ -1210,6 +1237,9 @@
       background: var(--primary-hover);
     }
 
+    /* =====================
+       FLOATING SUPPORT BUTTON & MODAL
+    ===================== */
     .floating-support-btn {
       position: fixed;
       bottom: 24px;
@@ -1390,6 +1420,9 @@
       color: #059669;
     }
 
+    /* =====================
+       FOOTER
+    ===================== */
     .affiliate-note {
       max-width: 900px;
       margin: 0 auto;
@@ -1468,6 +1501,7 @@
 
 <body>
 
+  <!-- NAVBAR -->
   <nav class="navbar">
     <a href="index.html" class="logo">
       <div class="logo-badge">∑</div>
@@ -1494,6 +1528,7 @@
     </div>
   </nav>
 
+  <!-- HERO SECTION -->
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-pill">
@@ -1542,6 +1577,7 @@
     </div>
   </section>
 
+  <!-- TRUST & TRANSPARENCY STRIP -->
   <div class="trust-strip">
     <div class="trust-strip-inner">
       <div class="trust-badges">
@@ -1555,9 +1591,11 @@
     </div>
   </div>
 
+  <!-- DAILY POINTS, 30-DAY REWARD & REFERRAL SECTION -->
   <section id="rewards-hub" class="rewards-section">
     <div class="rewards-grid">
 
+      <!-- Daily Check-in & 30-Day 30% Discount Card -->
       <div class="reward-card">
         <div>
           <h3>🗓️ النقاط والمكافآت اليومية (رحلة 30 يومًا)</h3>
@@ -1599,6 +1637,7 @@
         </div>
       </div>
 
+      <!-- Referral System Card -->
       <div class="reward-card">
         <div>
           <h3>🔗 نظام الإحالة ودعوة الأصدقاء</h3>
@@ -1635,6 +1674,7 @@
     </div>
   </section>
 
+  <!-- CALCULATORS SECTION -->
   <section id="calculators" class="calc-section">
     <div class="section-header">
       <span class="section-tag">الأدوات الذكية</span>
@@ -1653,6 +1693,7 @@
 
     <div class="calculator-grid">
 
+      <!-- حاسبات رواد Pi الجديدة -->
       <div class="calc-card pioneer-special" data-category="pioneer">
         <div>
           <div class="card-top">
@@ -1704,6 +1745,7 @@
         </div>
       </div>
 
+      <!-- الحاسبات الأصلية الـ 20 -->
       <div class="calc-card" data-category="finance">
         <div>
           <div class="card-top">
@@ -2047,9 +2089,11 @@
     </div>
   </section>
 
+  <!-- INTERACTIVE WHAT-IF LAB & VAULT -->
   <section id="what-if-lab" class="lab-section">
     <div class="lab-grid">
 
+      <!-- What-If Scenario Simulator + Presets + Shareable Card -->
       <div class="lab-card">
         <h3>⚡ محاكي السيناريوهات (ماذا لو؟) للرواد</h3>
         <p class="lab-sub">حرّك المؤشرات لاختبار التسعير والعائد فورًا أو اختر قالبًا جاهزًا</p>
@@ -2086,7 +2130,7 @@
 
         <div class="sim-result-box" id="shareableResultCard">
           <div class="sim-kpi" id="simPriceOutput">سعر البيع: 15.00 π</div>
-          <div class="sim-explain" id="simProfitOutput">إجمالي الربح المتوقع: 90.00 π عبر 30 وحدة.</div>
+          <div class="sim-explain" id="simProfitOutput">إجمالي الربح المتوقع: <strong>90.00 π</strong> عبر 30 وحدة.</div>
           <div class="formula-box">
             المعادلة: السعر = التكلفة × (1 + هامش الربح ÷ 100) | الربح = (السعر − التكلفة) × الوحدات
           </div>
@@ -2102,6 +2146,7 @@
         </div>
       </div>
 
+      <!-- My Calculation Vault -->
       <div class="lab-card">
         <h3>🗂️ سجل حساباتي (My Vault)</h3>
         <p class="lab-sub">محفوظات سيناريوهاتك الأخيرة للعودة إليها ومقارنتها بسهولة</p>
@@ -2119,6 +2164,7 @@
     </div>
   </section>
 
+  <!-- PROMO SLIDER -->
   <div class="banner-slider">
     <div class="banner-track">
       <div class="banner banner1">
@@ -2141,11 +2187,13 @@
     </div>
   </div>
 
+  <!-- AD 1 -->
   <section class="ad-area">
     <div class="ad-title">إعلان</div>
     <div class="fake-ad">مساحة إعلانية</div>
   </section>
 
+  <!-- ALIEXPRESS DEALS -->
   <section class="deals-section">
     <div class="deals-container">
       <div class="section-header">
@@ -2191,20 +2239,24 @@
     </div>
   </section>
 
+  <!-- AD 2 -->
   <section class="ad-area">
     <div class="ad-title">إعلان</div>
     <div class="fake-ad">مساحة إعلانية</div>
   </section>
 
+  <!-- AFFILIATE NOTICE -->
   <div class="affiliate-note">
     قد يحتوي هذا الموقع على روابط تسويقية. عند الشراء من خلال بعض الروابط قد نحصل على عمولة بدون أي تكلفة إضافية عليك.
   </div>
 
+  <!-- FLOATING CUSTOMER SUPPORT BUTTON -->
   <button type="button" class="floating-support-btn" onclick="openSupportModal()">
     <span>🎧</span>
     <span>خدمة العملاء / شكوى</span>
   </button>
 
+  <!-- CUSTOMER SUPPORT / COMPLAINT MODAL -->
   <div id="supportModal" class="support-modal-backdrop" onclick="handleBackdropClick(event)">
     <div class="support-modal" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle">
       <div class="support-modal-header">
@@ -2244,6 +2296,7 @@
     </div>
   </div>
 
+  <!-- FOOTER -->
   <footer id="contact">
     <div class="footer-grid">
       <div>
@@ -2280,37 +2333,20 @@
     </div>
   </footer>
 
+  <!-- MAIN APPLICATION SCRIPT -->
   <script>
+    // =====================
+    // نظام التتبع عن بُعد وربط لوحة الإدارة (Admin Telemetry)
+    // =====================
     const ADMIN_EVENTS_KEY = "smartcalc_admin_events_v1";
     const ADMIN_USERS_KEY = "smartcalc_admin_users_v1";
-    const UNLOCKED_CALCS_KEY = "smartcalc_unlocked_calcs_v1";
     const BACKEND_TRACK_URL = "/api/track";
-
-    let currentUser = null;
 
     function getDeviceInfoLabel() {
       const ua = navigator.userAgent || "";
       const isPiBrowser = /PiBrowser/i.test(ua);
       const isMobile = /Android|iPhone|iPad|Mobile/i.test(ua);
       return `${isPiBrowser ? "Pi Browser" : "Web"} • ${isMobile ? "Mobile" : "Desktop"}`;
-    }
-
-    function markCalculatorUnlocked(calcPage, calcName, paymentId = "") {
-      try {
-        const currentKey = currentUser && currentUser.username
-          ? "pi:@" + currentUser.username
-          : (localStorage.getItem("ecp_vid") || "guest");
-        const store = JSON.parse(localStorage.getItem(UNLOCKED_CALCS_KEY) || "{}");
-        if (!store[currentKey]) store[currentKey] = {};
-        store[currentKey][calcPage] = {
-          calcName,
-          paymentId,
-          unlockedAt: new Date().toISOString()
-        };
-        localStorage.setItem(UNLOCKED_CALCS_KEY, JSON.stringify(store));
-      } catch (e) {
-        console.warn("Unlock storage error:", e);
-      }
     }
 
     function upsertTrackedUser(piUser) {
@@ -2399,6 +2435,9 @@
       }
     }
 
+    // =====================
+    // نظام النقاط، الدخول اليومي (30 يومًا)، الإحالة وخصم 30%
+    // =====================
     const REWARD_STORAGE_KEY = "smartcalc_rewards_v1";
     const BASE_CALC_AMOUNT = 0.000002;
     const DISCOUNT_RATE = 0.30;
@@ -2560,9 +2599,11 @@
       });
 
       if (msgEl) {
-        msgEl.textContent = isThirtyDayDiscountUnlocked()
-          ? `تمت إضافة +${DAILY_CHECKIN_POINTS} نقاط واكتملت 30 يومًا! خصم 30% مفعّل الآن.`
-          : `تمت إضافة +${DAILY_CHECKIN_POINTS} نقاط بنجاح (${rewardsState.checkinDays}/${MONTHLY_TARGET_DAYS} يوم).`;
+        if (isThirtyDayDiscountUnlocked()) {
+          msgEl.textContent = `تمت إضافة +${DAILY_CHECKIN_POINTS} نقاط واكتملت 30 يومًا! خصم 30% مفعّل الآن.`;
+        } else {
+          msgEl.textContent = `تمت إضافة +${DAILY_CHECKIN_POINTS} نقاط بنجاح (${rewardsState.checkinDays}/${MONTHLY_TARGET_DAYS} يوم).`;
+        }
       }
     }
 
@@ -2617,9 +2658,14 @@
             msgEl.textContent = `تم تفعيل كود الإحالة (${refParam}) ومنحك +15 نقطة ترحيبية!`;
           }
         }
-      } catch (e) {}
+      } catch (e) {
+        // ignore URL parse errors
+      }
     }
 
+    // =====================
+    // البحث والتصفية حسب الفئة
+    // =====================
     const searchInput = document.getElementById("searchInput");
     const cards = document.querySelectorAll(".calc-card");
     const filterBtns = document.querySelectorAll(".filter-btn");
@@ -2651,6 +2697,9 @@
       });
     });
 
+    // =====================
+    // محاكي السيناريوهات (What-If) + القوالب الجاهزة + بطاقة المشاركة + السجل
+    // =====================
     function getSimSummary() {
       const cost = Number(document.getElementById("simCost")?.value || 12);
       const margin = Number(document.getElementById("simMargin")?.value || 25);
@@ -2694,7 +2743,9 @@
         const list = JSON.parse(localStorage.getItem("smartcalc_vault") || "[]");
         list.unshift(entry);
         localStorage.setItem("smartcalc_vault", JSON.stringify(list.slice(0, 12)));
-      } catch (e) {}
+      } catch (e) {
+        console.warn("Vault storage error:", e);
+      }
 
       renderVault();
     }
@@ -2743,7 +2794,9 @@
           await navigator.share({ title: "نتيجة حساب SmartCalc Hub", text: shareText });
           if (feedback) feedback.textContent = "تمت مشاركة بطاقة النتيجة وحفظها في سجلك!";
           return;
-        } catch (err) {}
+        } catch (err) {
+          // fallback to clipboard
+        }
       }
 
       try {
@@ -2754,6 +2807,9 @@
       }
     }
 
+    // =====================
+    // نافذة خدمة العملاء والشكاوى (مربوطة بلوحة الأدمن و Firebase)
+    // =====================
     function openSupportModal(prefillRef = "") {
       const modal = document.getElementById("supportModal");
       const refInput = document.getElementById("complaintRef");
@@ -2792,7 +2848,6 @@
       const ref = document.getElementById("complaintRef").value.trim();
       const details = document.getElementById("complaintDetails").value.trim();
       const feedback = document.getElementById("supportFeedback");
-      const submitBtn = event.target.querySelector('button[type="submit"]');
 
       const ticketId = "TCK-" + Math.floor(100000 + Math.random() * 900000);
       const complaintRecord = {
@@ -2809,31 +2864,31 @@
         const existing = JSON.parse(localStorage.getItem("smartcalc_complaints") || "[]");
         existing.unshift(complaintRecord);
         localStorage.setItem("smartcalc_complaints", JSON.stringify(existing));
-      } catch (e) {}
+      } catch (e) {
+        console.warn("LocalStorage unavailable:", e);
+      }
 
-      sendAdminEvent("complaint", { ticketId, type, ref, reportedBy: user, details });
+      sendAdminEvent("complaint", { ticketId, type, ref, reportedBy: user });
 
-      let cloudSaved = false;
       if (typeof window.sendComplaint === "function") {
         try {
-          if (submitBtn) submitBtn.disabled = true;
           await window.sendComplaint(user, ref || user, `[${ticketId}] ${type}`, details);
-          cloudSaved = true;
         } catch (err) {
-          console.warn("Firebase complaint sync error:", err);
-        } finally {
-          if (submitBtn) submitBtn.disabled = false;
+          console.warn("Firebase complaint sync skipped:", err);
         }
       }
 
       if (feedback) {
-        feedback.textContent = cloudSaved
-          ? `تم إرسال شكواك وحفظها في قاعدة البيانات! رقم التذكرة: ${ticketId}`
-          : `تم تسجيل الشكوى محلياً! رقم التذكرة: ${ticketId}`;
+        feedback.textContent = "تم تسجيل شكواك بنجاح! رقم التذكرة: " + ticketId;
       }
 
       document.getElementById("complaintDetails").value = "";
     }
+
+    // =====================
+    // Pi SDK Authentication & Payment Integration
+    // =====================
+    let currentUser = null;
 
     function initPiSdk() {
       if (!window.Pi) return;
@@ -2844,8 +2899,45 @@
       }
     }
 
-    function onIncompletePaymentFound(payment) {
+    async function postJsonEndpoint(url, payload) {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const rawText = await response.text();
+      let data = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        data = { raw: rawText };
+      }
+
+      if (!response.ok) {
+        const errMsg = data?.error || data?.message || data?.raw || `HTTP ${response.status}`;
+        throw new Error(`${url} failed (${response.status}): ${errMsg}`);
+      }
+
+      return data;
+    }
+
+    async function onIncompletePaymentFound(payment) {
       console.warn("Incomplete payment found:", payment);
+      if (!payment || !payment.identifier) return;
+
+      const paymentId = payment.identifier;
+      const txid = payment.transaction && payment.transaction.txid ? payment.transaction.txid : "";
+
+      try {
+        if (txid) {
+          await postJsonEndpoint("/api/complete", { paymentId, txid });
+        } else {
+          await postJsonEndpoint("/api/approve", { paymentId });
+        }
+      } catch (err) {
+        console.warn("Incomplete payment recovery failed:", err);
+      }
     }
 
     function setPiUserStatus(text) {
@@ -2877,7 +2969,7 @@
       }
     }
 
-   async function payAndOpenCalculator(btn, calcName, calcPage) { 
+    async function payAndOpenCalculator(btn, calcName, calcPage) {
       const msgBox = btn && btn.nextElementSibling && btn.nextElementSibling.classList.contains("calc-pay-msg")
         ? btn.nextElementSibling
         : null;
@@ -2893,6 +2985,14 @@
 
       const finalAmount = getCurrentCalcAmount();
       const discountApplied = isThirtyDayDiscountUnlocked();
+      let settled = false;
+
+      const finishWithError = (errText) => {
+        if (settled) return;
+        settled = true;
+        updateMsg(errText);
+        if (btn) btn.disabled = false;
+      };
 
       try {
         if (btn) btn.disabled = true;
@@ -2921,50 +3021,61 @@
             }
           },
           {
-            onReadyForServerApproval: function (paymentId) {
-              updateMsg("بانتظار الاعتماد... (" + paymentId + ")");
+            onReadyForServerApproval: async function (paymentId) {
+              try {
+                updateMsg("جاري إرسال طلب الاعتماد إلى الخادم... (" + paymentId + ")");
+                await postJsonEndpoint("/api/approve", { paymentId });
+                updateMsg("تم اعتماد الدفع، بانتظار تأكيد المحفظة... (" + paymentId + ")");
+              } catch (err) {
+                finishWithError("فشل اعتماد الدفع من الخادم: " + (err && err.message ? err.message : err));
+              }
             },
             onReadyForServerCompletion: async function (paymentId, txid) {
-              updateMsg(`تم الدفع (${finalAmount} π). جاري فتح الحاسبة...`);
-              const customerTag = currentUser && currentUser.username ? "@" + currentUser.username : "مستخدم Pi";
+              try {
+                updateMsg(`جاري إتمام الدفع وتأكيد المعاملة (${finalAmount} π)...`);
+                await postJsonEndpoint("/api/complete", { paymentId, txid });
 
-              markCalculatorUnlocked(calcPage, calcName, paymentId);
+                settled = true;
+                updateMsg(`تم الدفع (${finalAmount} π). جاري فتح الحاسبة...`);
+                const customerTag = currentUser && currentUser.username ? "@" + currentUser.username : "مستخدم Pi";
 
-              sendAdminEvent("calculator_use", {
-                calculator: calcName,
-                page: calcPage,
-                amount: finalAmount,
-                discountApplied: discountApplied,
-                paymentId: paymentId,
-                txid: txid || ""
-              });
+                sendAdminEvent("calculator_use", {
+                  calculator: calcName,
+                  page: calcPage,
+                  amount: finalAmount,
+                  discountApplied: discountApplied,
+                  paymentId: paymentId,
+                  txid: txid || ""
+                });
 
-              if (typeof window.sendOrder === "function") {
-                try {
-                  await window.sendOrder(customerTag, paymentId, calcName, finalAmount);
-                } catch (err) {
-                  console.warn("Firebase order sync skipped:", err);
+                if (typeof window.sendOrder === "function") {
+                  try {
+                    await window.sendOrder(customerTag, paymentId, calcName, finalAmount);
+                  } catch (err) {
+                    console.warn("Firebase order sync skipped:", err);
+                  }
                 }
-              }
 
-              if (btn) btn.disabled = false;
-              if (calcPage) {
-                window.location.href = calcPage;
+                if (btn) btn.disabled = false;
+                if (calcPage) {
+                  window.location.href = calcPage;
+                }
+              } catch (err) {
+                finishWithError("فشل إتمام الدفع من الخادم: " + (err && err.message ? err.message : err));
               }
             },
             onCancel: function (paymentId) {
+              settled = true;
               updateMsg("تم إلغاء الدفع.");
               if (btn) btn.disabled = false;
             },
             onError: function (error) {
-              updateMsg("حدث خطأ: " + (error && error.message ? error.message : "تحقق من الإعدادات"));
-              if (btn) btn.disabled = false;
+              finishWithError("حدث خطأ: " + (error && error.message ? error.message : "تحقق من الإعدادات"));
             }
           }
         );
       } catch (error) {
-        updateMsg("تعذر بدء الدفع: " + (error && error.message ? error.message : error));
-        if (btn) btn.disabled = false;
+        finishWithError("تعذر بدء الدفع: " + (error && error.message ? error.message : error));
       }
     }
 
@@ -2977,17 +3088,18 @@
     });
   </script>
 
+  <!-- FIREBASE CLOUD SYNC MODULE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, addDoc, setDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyOF06fkTzv7XhP54kS7IxusoV4XP4dtHBo",
-      authDomain: "electronic--computer-platform.firebaseapp.com",
-      projectId: "electronic--computer-platform",
-      storageBucket: "electronic--computer-platform.firebasestorage.app",
-      messagingSenderId: "313801315517",
-      appId: "1:313801315517:web:10f5aa8fbcd769d984d3d4"
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
     };
 
     const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("YOUR_");
@@ -3005,6 +3117,7 @@
         return vid;
       }
 
+      // تسجيل زيارة المستخدم تلقائياً
       window.syncFirebaseUser = async function (userName, userContact) {
         const vid = getVisitorId();
         await setDoc(doc(db, "users", vid), {
@@ -3017,6 +3130,7 @@
 
       window.syncFirebaseUser();
 
+      // استدعاء هذه الدالة عند إتمام دفع/شراء من العميل
       window.sendOrder = async function (customerName, customerContact, productName, amount) {
         await addDoc(collection(db, "orders"), {
           customerName,
@@ -3028,6 +3142,7 @@
         });
       };
 
+      // استدعاء هذه الدالة عند إرسال شكوى من العميل
       window.sendComplaint = async function (senderName, contact, subject, message) {
         await addDoc(collection(db, "complaints"), {
           senderName,
