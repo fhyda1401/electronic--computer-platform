@@ -12,19 +12,22 @@ export default async function handler(req, res) {
     }
   }
 
-  const paymentId = body?.paymentId;
+  const paymentId = body?.paymentId || body?.payment_id || body?.payment?.identifier;
+  const apiKey = (process.env.PI_API_KEY || "").trim();
+
   if (!paymentId) {
+    console.error("Missing paymentId. Received body:", body);
     return res.status(400).json({ error: "paymentId is required" });
   }
 
-  const apiKey = process.env.PI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: "PI_API_KEY is not configured in Vercel" });
+    console.error("Missing PI_API_KEY in environment");
+    return res.status(500).json({ error: "PI_API_KEY is missing" });
   }
 
   try {
-    const piRes = await fetch(
-      `https://api.minepi.com/v2/payments/${encodeURIComponent(paymentId)}/approve`,
+    const response = await fetch(
+      `https://api.minepi.com/v2/payments/${paymentId}/approve`,
       {
         method: "POST",
         headers: {
@@ -34,7 +37,7 @@ export default async function handler(req, res) {
       }
     );
 
-    const text = await piRes.text();
+    const text = await response.text();
     let data = {};
     try {
       data = text ? JSON.parse(text) : {};
@@ -42,12 +45,15 @@ export default async function handler(req, res) {
       data = { raw: text };
     }
 
-    return res.status(piRes.status).json(data);
+    if (!response.ok) {
+      console.error("Pi approve failed:", response.status, data);
+      return res.status(response.status).json(data);
+    }
+
+    return res.status(200).json(data);
   } catch (err) {
-    return res.status(500).json({
-      error: "Failed to approve payment",
-      details: err?.message || String(err),
-    });
+    console.error("Approve exception:", err);
+    return res.status(500).json({ error: "Approve request failed", details: err.message });
   }
 }
 
