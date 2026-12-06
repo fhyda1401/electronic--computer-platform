@@ -3012,7 +3012,7 @@
         window.Pi.createPayment(
           {
             amount: finalAmount,
-            memo: `دفع ${calcName} (${finalAmount} Pi${discountApplied ? " - 30% OFF" : ""})`,
+           memo: `دعم ${calcName || "حاسبات المنصة"} (${finalAmount} Pi${discountApplied ? " - خصم 30%" : ""})`,
             metadata: {
               calculator: calcName,
               page: calcPage,
