@@ -3091,15 +3091,14 @@
   <!-- FIREBASE CLOUD SYNC MODULE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, addDoc, setDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+    import { getFirestore, collection, addDoc, setDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"; 
+  const firebaseConfig = {
+  apiKey: "AIzaSyDF06fkTzv7XhP54kS7IxusoV4XP4dtHBo",
+  authDomain: "electronic--computer-platform.firebaseapp.com",
+  projectId: "electronic--computer-platform",
+  storageBucket: "electronic--computer-platform.firebasestorage.app",
+  messagingSenderId: "313801315517",
+  appId: "1:313801315517:web:10f5aa8fbcd769d984d3d4",
     };
 
     const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("YOUR_");
@@ -3131,16 +3130,20 @@
       window.syncFirebaseUser();
 
       // استدعاء هذه الدالة عند إتمام دفع/شراء من العميل
-      window.sendOrder = async function (customerName, customerContact, productName, amount) {
-        await addDoc(collection(db, "orders"), {
-          customerName,
-          customerContact,
-          productName,
-          amount: Number(amount),
-          status: "جديد",
-          createdAt: serverTimestamp()
-        });
-      };
+window.sendOrder = async function (customerName, customerContact, productName, amount) {
+  try {
+    await addDoc(collection(db, "orders"), {
+      customername: customerName || "مستخدم Pi",
+      productname: productName || "خدمات المنصة",
+      amount: Number(amount) || 0,
+      status: "جديد",
+      customerContact: customerContact || "",
+      createdAt: serverTimestamp()
+    });
+  } catch (err) {
+    console.error("فشل حفظ الطلب في Firestore:", err);
+  }
+};
 
       // استدعاء هذه الدالة عند إرسال شكوى من العميل
       window.sendComplaint = async function (senderName, contact, subject, message) {
